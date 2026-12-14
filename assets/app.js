@@ -829,6 +829,7 @@
     renderPathway(result);
     renderRanking(result);
     renderPolicy(result);
+    renderProjectPlan(result);
     renderAssumptions(result);
 
     observeReveals($("#output-panel"));
@@ -1360,6 +1361,256 @@
       });
       host.appendChild(card);
     });
+  }
+
+  function formatProjectPlanMarkdown(result, planData) {
+    const company = (result.profile && result.profile.name) || "目标企业";
+    const ev = result.evaluation || {};
+    const items = (planData.plan && planData.plan.items) || [];
+    const summary = planData.summary || {};
+    const lines = [
+      `# ${company} · 数字化改造执行清单与验收口径`,
+      "",
+      `- 当前评估：${ev.total_score ?? "—"} 分（${ev.level_name || "—"}） → 目标等级：${planData.target_level || "—"} 级`,
+      `- 清单规模：${summary.projects || items.length} 项改造动作 · 覆盖 ${summary.items_touched || 0} 个采集项 · ${summary.scenarios_touched || 0} 个应用场景`,
+      ...(planData.invest_wan ? [`- 投入测算基线：${planData.invest_wan} 万元（${planData.invest_source || ""}）`] : []),
+      "",
+      "## 一、分步改造项目与官方逐档验收口径",
+      "",
+      "| 序号 | 改造动作 | 归因路径 / 前置依赖 | 目标场景 | 官方逐档验收口径 | 人工核对提醒 |",
+      "| --- | --- | --- | --- | --- | --- |",
+    ];
+    items.forEach((it) => {
+      const deps = (it.depends_on && it.depends_on.length) ? `依赖第 ${it.depends_on.join("、")} 项` : "可直接启动";
+      const accept = (it.acceptance || []).join("<br>");
+      const manual = (it.manual_check && it.manual_check.length) ? it.manual_check.join("；") : "—";
+      lines.push(`| ${it.seq} | ${it.action} | ${it.path_id}（${deps}） | ${it.scenario} | ${accept} | ${manual} |`);
+    });
+    const policies = planData.policies || [];
+    if (policies.length) {
+      lines.push("", "## 二、完成后可直接对接的政策通道", "");
+      policies.forEach((pol) => {
+        const cap = pol.amount_cap_wan != null ? `补助上限不超过 ${pol.amount_cap_wan} 万元` : (pol.amount_note || "");
+        lines.push(`- **${pol.title || pol.policy_id}**${pol.doc_no ? `（${pol.doc_no}）` : ""}：${cap}${pol.url ? ` — ${pol.url}` : ""}`);
+      });
+    }
+    const hints = planData.policy_unlock_hints || [];
+    if (hints.length) {
+      lines.push("", "## 三、补充属地/资质后可测算的专项政策（不外推）", "");
+      hints.forEach((h) => {
+        const miss = (h.missing || []).join("、");
+        const tierStr = h.tiers && Object.keys(h.tiers).length
+          ? `（档位上限：${Object.entries(h.tiers).map(([k, v]) => `${k} ${v}万`).join(" / ")}）`
+          : "";
+        lines.push(`- **${h.title || h.policy_id}**${tierStr}：待补字段【${miss}】`);
+      });
+    }
+    if (planData.assumption) {
+      lines.push("", `> 口径说明：${planData.assumption}`);
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function downloadMarkdownFile(filename, content) {
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderProjectPlan(result) {
+    const host = $("#out-project-plan");
+    const sub = $("#sub-project-plan");
+    if (!host) return;
+    host.textContent = "";
+
+    const planData = result.project_plan;
+    const items = (planData && planData.plan && planData.plan.items) || [];
+    if (!planData || !items.length) {
+      if (sub) sub.textContent = "";
+      host.appendChild(el("div", { class: "placeholder" }, [
+        el("b", { text: "执行清单需依托后端路径库生成" }),
+        "当前为浏览器离线自算模式，仅计算官方分数与场景缺口；载入示例企业或连接后端 /api/evaluate 即可生成带官方逐档验收口径与政策上限的招标/执行清单。",
+      ]));
+      return;
+    }
+
+    const summary = planData.summary || {};
+    if (sub) {
+      sub.textContent = `${summary.projects || items.length} 项改造 · 目标 ${planData.target_level || "—"} 级`;
+    }
+
+    // 1. 顶部指标条 + 一键导出 Markdown（用 header 避免重复进左侧 TOC）
+    const bar = el("header", { class: "plan-summary" });
+    const kpis = el("div", { class: "plan-kpis" }, [
+      el("div", { class: "plan-kpi" }, [
+        el("span", { class: "plan-kpi__label", text: "改造项目条目" }),
+        el("strong", { class: "plan-kpi__val", text: `${summary.projects || items.length} 项` }),
+      ]),
+      el("div", { class: "plan-kpi" }, [
+        el("span", { class: "plan-kpi__label", text: "覆盖官方采集项" }),
+        el("strong", { class: "plan-kpi__val", text: `${summary.items_touched || 0} 项` }),
+      ]),
+      el("div", { class: "plan-kpi" }, [
+        el("span", { class: "plan-kpi__label", text: "覆盖应用场景" }),
+        el("strong", { class: "plan-kpi__val", text: `${summary.scenarios_touched || 0} 个 · 目标 ${planData.target_level || "—"} 级` }),
+      ]),
+    ]);
+    bar.appendChild(kpis);
+
+    const exportBtn = el("button", {
+      type: "button",
+      class: "plan-export-btn",
+      text: "导出执行清单 (.md)",
+    });
+    exportBtn.addEventListener("click", () => {
+      const company = ((result.profile && result.profile.name) || "企业").replace(/[\\/:*?"<>|\s]+/g, "_");
+      downloadMarkdownFile(`${company}-改造执行清单.md`, formatProjectPlanMarkdown(result, planData));
+    });
+    bar.appendChild(exportBtn);
+    host.appendChild(bar);
+
+    // 2. 响应式可访问改造项目与验收口径表（按容器宽度自动切换卡片堆叠）
+    const wrap = el("div", {
+      class: "table-wrap plan-table-wrap",
+      tabindex: "0",
+      role: "region",
+      "aria-labelledby": "plan-table-caption",
+    });
+    wrap.appendChild(el("h4", { class: "plan-subhead", text: "分步改造项目与官方逐档验收口径" }));
+    const table = el("table", { class: "plan-table" });
+    table.style.setProperty("--label-1", '"序号"');
+    table.style.setProperty("--label-2", '"改造动作与归因路径"');
+    table.style.setProperty("--label-3", '"目标场景"');
+    table.style.setProperty("--label-4", '"官方逐档验收口径"');
+    table.style.setProperty("--label-5", '"人工核对提醒"');
+
+    const capText = `共 ${(planData.plan.path_ids || []).length} 条归因路径拆解为 ${items.length} 项可执行条目；重复涉及的采集项与场景仅在首次出现时计入目标档位，避免重复核算。`;
+    table.appendChild(el("caption", { id: "plan-table-caption", text: capText }));
+    table.appendChild(el("thead", {}, [
+      el("tr", {}, [
+        el("th", { scope: "col", text: "序号" }),
+        el("th", { scope: "col", text: "改造动作与归因路径" }),
+        el("th", { scope: "col", text: "目标场景" }),
+        el("th", { scope: "col", text: "官方逐档验收口径" }),
+        el("th", { scope: "col", text: "人工核对" }),
+      ]),
+    ]));
+
+    const tbody = el("tbody");
+    items.forEach((it) => {
+      const tr = el("tr");
+      tr.appendChild(el("th", { scope: "row", class: "plan-seq", text: String(it.seq).padStart(2, "0") }));
+
+      const actionCell = el("td", { class: "plan-action-cell" });
+      actionCell.appendChild(el("div", { class: "plan-action-name", text: it.action }));
+      const badges = el("div", { class: "plan-badges" });
+      badges.appendChild(el("span", { class: "plan-badge", text: it.path_id }));
+      if (it.depends_on && it.depends_on.length) {
+        badges.appendChild(el("span", { class: "plan-badge plan-badge--dep", text: `前置：第 ${it.depends_on.join("、")} 项` }));
+      } else {
+        badges.appendChild(el("span", { class: "plan-badge plan-badge--ready", text: "可直接启动" }));
+      }
+      actionCell.appendChild(badges);
+      tr.appendChild(actionCell);
+
+      tr.appendChild(el("td", { class: "plan-scene-cell", text: it.scenario || "—" }));
+
+      const acceptCell = el("td");
+      const ul = el("ul", { class: "plan-accept-list" });
+      (it.acceptance || []).forEach((line) => {
+        const isDup = line.indexOf("已由第") >= 0;
+        ul.appendChild(el("li", { class: isDup ? "is-covered" : "", text: line }));
+      });
+      acceptCell.appendChild(ul);
+      tr.appendChild(acceptCell);
+
+      const manualCell = el("td", { class: "plan-manual-cell" });
+      if (it.manual_check && it.manual_check.length) {
+        it.manual_check.forEach((m) => {
+          manualCell.appendChild(el("span", { class: "plan-manual", text: m }));
+        });
+      } else {
+        manualCell.appendChild(el("span", { class: "plan-ok", text: "官方单选下一档，无需人工补定" }));
+      }
+      tr.appendChild(manualCell);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    host.appendChild(wrap);
+
+    // 3. 完成后可衔接的政策与补助上限
+    const policies = planData.policies || [];
+    const hints = planData.policy_unlock_hints || [];
+    if (policies.length || hints.length) {
+      const polBox = el("div", { class: "plan-policies" });
+      polBox.appendChild(el("h4", {
+        text: `完成后可衔接政策（按目标 ${planData.target_level || "—"} 级测算${planData.invest_wan ? ` · 投入基线 ${planData.invest_wan} 万元` : ""}）`,
+      }));
+      if (planData.invest_source) {
+        polBox.appendChild(el("p", { class: "plan-pol-sub", text: `测算说明：${planData.invest_source}` }));
+      }
+
+      if (policies.length) {
+        const grid = el("div", { class: "plan-pol-grid" });
+        policies.forEach((pol) => {
+          const card = el("div", { class: "plan-pol-card" });
+          const head = el("div", { class: "plan-pol-head" }, [
+            el("span", { class: "plan-badge", text: pol.benefit_type || pol.policy_id }),
+            el("strong", { text: pol.title || pol.policy_id }),
+          ]);
+          card.appendChild(head);
+          const capTextPol = pol.amount_cap_wan != null
+            ? `补助上限：不超过 ${pol.amount_cap_wan} 万元（${pol.amount_note || ""}）`
+            : (pol.amount_note || "无直接资金档位条款");
+          card.appendChild(el("p", { class: "plan-pol-cap", text: capTextPol }));
+          if (pol.doc_no || (pol.url && /^https?:/.test(pol.url))) {
+            const metaLine = el("p", { class: "plan-pol-meta" });
+            if (pol.doc_no) metaLine.appendChild(el("span", { text: pol.doc_no + " " }));
+            if (pol.url && /^https?:/.test(pol.url)) {
+              metaLine.appendChild(el("a", { href: pol.url, target: "_blank", rel: "noopener", text: "查看原文 ↗" }));
+            }
+            card.appendChild(metaLine);
+          }
+          grid.appendChild(card);
+        });
+        polBox.appendChild(grid);
+      }
+
+      if (hints.length) {
+        const det = el("details", { class: "plan-hints" });
+        det.appendChild(el("summary", {
+          text: `补充属地或资质后可解锁测算的 ${hints.length} 项专项/地方补助政策（严守不外推原则，缺字段不猜）`,
+        }));
+        const list = el("ul", { class: "plan-hint-list" });
+        hints.forEach((h) => {
+          const li = el("li");
+          const tierEntries = Object.entries(h.tiers || {});
+          const tierText = tierEntries.length
+            ? ` · 档位上限：${tierEntries.map(([k, v]) => `${k} ${v} 万元`).join(" / ")}`
+            : "";
+          li.appendChild(el("strong", { text: h.title || h.policy_id }));
+          li.appendChild(el("span", { class: "plan-hint-miss", text: `（需补：${(h.missing || []).join("、")}${tierText}）` }));
+          if (h.source_quote) {
+            li.appendChild(el("div", { class: "plan-hint-quote", text: `“${h.source_quote}”` }));
+          }
+          list.appendChild(li);
+        });
+        det.appendChild(list);
+        polBox.appendChild(det);
+      }
+      host.appendChild(polBox);
+    }
+
+    if (planData.assumption) {
+      host.appendChild(el("p", { class: "plan-note", text: `口径边界：${planData.assumption}` }));
+    }
   }
 
   function renderAssumptions(result) {

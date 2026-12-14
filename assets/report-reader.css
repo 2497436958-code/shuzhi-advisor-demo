@@ -292,6 +292,108 @@
 }
 .report-paper .anchor-dot:hover { background: #b2763c; color: #fff; }
 
+/* ---------- 五 · 改造执行清单与验收口径 ---------- */
+.report-paper .plan-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.report-paper .plan-kpis { display: flex; gap: 12px; flex-wrap: wrap; flex: 1 1 380px; }
+.report-paper .plan-kpi {
+  flex: 1 1 140px; background: #fbf7ee; border: 1px solid #ded3bf;
+  border-top: 2px solid #b2763c; padding: 10px 14px;
+}
+.report-paper .plan-kpi__label { display: block; font-size: 12.5px; color: #7b6a52; letter-spacing: .04em; }
+.report-paper .plan-kpi__val { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 18px; color: #1f1a14; }
+.report-paper .plan-export-btn {
+  flex: none; padding: 9px 16px; font-size: 14px; font-family: inherit;
+  color: #7a4f1c; background: #fbf3e6; border: 1px solid #c9a97a;
+  cursor: pointer; transition: background .16s ease, border-color .16s ease;
+}
+.report-paper .plan-export-btn:hover,
+.report-paper .plan-export-btn:focus-visible {
+  background: #f2e2c6; border-color: #b2763c; outline: 2px solid rgba(178, 118, 60, .35); outline-offset: 2px;
+}
+
+.report-paper .plan-table-wrap {
+  overflow: auto; max-inline-size: 100%; container-type: inline-size;
+  padding: 14px 16px !important; margin-bottom: 20px;
+}
+.report-paper .plan-subhead { margin: 0 0 8px; font-size: 17px; color: #1f1a14 !important; }
+.report-paper .plan-table { border-collapse: separate; border-spacing: 0; margin: 0; width: 100%; }
+.report-paper .plan-table caption {
+  caption-side: top; text-align: left; font-size: 13.5px; line-height: 1.75;
+  color: #6b5c49 !important; padding-bottom: 10px;
+}
+.report-paper .plan-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.report-paper .plan-table tbody th.plan-seq {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: #fbf7ee; color: #8a5a1f !important; font-weight: 600;
+  text-align: center !important; width: 3.4em;
+}
+.report-paper .plan-action-name { font-family: var(--font-display); font-size: 15.5px; color: #1f1a14 !important; line-height: 1.6; }
+.report-paper .plan-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.report-paper .plan-badge {
+  display: inline-block; font-size: 12px; line-height: 1.4; padding: 2px 7px;
+  background: #f6ecd9; border: 1px solid #dfc8a2; color: #7a4f1c !important;
+}
+.report-paper .plan-badge--dep { background: #f3ece2; border-color: #d6c8b4; color: #5b5044 !important; }
+.report-paper .plan-badge--ready { background: #eef4ec; border-color: #b9cfb6; color: #2f5c35 !important; }
+.report-paper .plan-scene-cell { white-space: nowrap; font-size: 14px; }
+.report-paper .plan-accept-list { list-style: disc; margin: 0; padding-left: 1.15em; }
+.report-paper .plan-accept-list li { font-size: 14px; line-height: 1.75; margin-bottom: 4px; color: #2c2620 !important; }
+.report-paper .plan-accept-list li.is-covered { color: #7b6a52 !important; }
+.report-paper .plan-manual {
+  display: inline-block; font-size: 12.5px; line-height: 1.6; padding: 3px 8px;
+  background: #fdf2e3; border: 1px solid #e2bc86; color: #8a4b10 !important; margin-bottom: 4px;
+}
+.report-paper .plan-ok { font-size: 13px; color: #6e6354 !important; }
+
+@container (width < 640px) {
+  .report-paper .plan-table,
+  .report-paper .plan-table thead,
+  .report-paper .plan-table tbody,
+  .report-paper .plan-table tr,
+  .report-paper .plan-table th,
+  .report-paper .plan-table td { display: block; width: auto !important; }
+  .report-paper .plan-table thead { display: none; }
+  .report-paper .plan-table tbody tr {
+    margin-block-end: 14px; border: 1px solid #ded3bf; background: #fdfaf3;
+  }
+  .report-paper .plan-table tbody th.plan-seq {
+    position: sticky; inset-block-start: 0; z-index: 2; text-align: left !important;
+    background: #f3ead9; border: 0; border-bottom: 1px solid #ded3bf;
+  }
+  .report-paper .plan-table tbody th.plan-seq::before { content: "项目 "; }
+  .report-paper .plan-table tbody td { border: 0; border-bottom: 1px dashed #e7ddc9; white-space: normal; }
+  .report-paper .plan-table tbody td:last-child { border-bottom: 0; }
+  .report-paper .plan-table tbody td:nth-child(2)::before { content: var(--label-2) "："; display: block; font-size: 12.5px; color: #7b6a52; margin-bottom: 3px; }
+  .report-paper .plan-table tbody td:nth-child(3)::before { content: var(--label-3) "："; font-size: 12.5px; color: #7b6a52; }
+  .report-paper .plan-table tbody td:nth-child(4)::before { content: var(--label-4) "："; display: block; font-size: 12.5px; color: #7b6a52; margin-bottom: 4px; }
+  .report-paper .plan-table tbody td:nth-child(5)::before { content: var(--label-5) "："; display: block; font-size: 12.5px; color: #7b6a52; margin-bottom: 4px; }
+}
+
+.report-paper .plan-policies {
+  background: #fdfaf3; border: 1px solid #e2d7c3; padding: 18px 20px; margin-bottom: 14px;
+}
+.report-paper .plan-policies h4 { margin: 0 0 6px; font-size: 17px; color: #1f1a14; }
+.report-paper .plan-pol-sub { margin: 0 0 14px; font-size: 13.5px; color: #7b6a52; }
+.report-paper .plan-pol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.report-paper .plan-pol-card { background: #fbf7ee; border: 1px solid #e2d7c3; padding: 12px 14px; }
+.report-paper .plan-pol-head { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.report-paper .plan-pol-head strong { font-size: 14.5px; line-height: 1.55; color: #1f1a14; }
+.report-paper .plan-pol-cap { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: #3f372d; }
+.report-paper .plan-pol-meta { margin: 6px 0 0; font-size: 12.5px; color: #7b6a52; }
+.report-paper .plan-hints { margin-top: 14px; border-top: 1px dashed #ded3bf; padding-top: 12px; }
+.report-paper .plan-hints summary { cursor: pointer; font-size: 14px; color: #7a4f1c; font-weight: 500; }
+.report-paper .plan-hint-list { margin: 10px 0 0; padding-left: 1.2em; }
+.report-paper .plan-hint-list li { margin-bottom: 10px; font-size: 14px; line-height: 1.75; color: #3f372d; }
+.report-paper .plan-hint-miss { color: #7b6a52; font-size: 13px; }
+.report-paper .plan-hint-quote {
+  margin-top: 4px; padding-left: 10px; border-left: 2px solid #d9c39c;
+  font-size: 13.5px; color: #5b5044;
+}
+.report-paper .plan-note { margin: 10px 0 0; font-size: 13.5px; line-height: 1.75; color: #6b5c49; }
+
 @media (max-width: 1024px) {
   .report-reader { padding: 0 16px 60px; }
   .report-paper { padding: 28px 22px 36px; }

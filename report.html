@@ -24,7 +24,7 @@
 <script src="assets/environment.js?v=20261110"></script>
 <link rel="stylesheet" href="assets/policy-reader.css?v=20261110e">
 <link rel="stylesheet" href="assets/report-polish.css?v=20261110">
-<link rel="stylesheet" href="assets/report-reader.css?v=20261110f">
+<link rel="stylesheet" href="assets/report-reader.css?v=20261214">
 <link rel="stylesheet" href="assets/mobile.css?v=20261115b">
 <link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
 </head>
@@ -138,7 +138,7 @@
     <aside class="reader-toc report-toc" aria-label="报告目录">
       <p class="reader-toc__head">报告目录 <span id="toc-count">待生成</span></p>
       <nav id="report-toc" class="reader-tree">
-        <p class="reader-empty">载入示例企业后，这里会按「概览 / 诊断 / 路径 / 投入产出 / 政策」展开到每一条结论。</p>
+        <p class="reader-empty">载入示例企业后，这里会按「概览 / 诊断 / 路径 / 投入产出 / 政策 / 执行清单」展开到每一条结论。</p>
       </nav>
     </aside>
 
@@ -159,7 +159,7 @@
 
           <div class="report-placeholder" id="report-placeholder">
             <h2>选一家示例企业，或填写自己的情况</h2>
-            <p>报告由四块拼成：等级判定、场景短板、改造顺序、政策依据。每块都能回到具体采集项与官方条款。</p>
+            <p>报告由五块拼成：等级判定、场景短板、改造顺序、政策依据与可执行项目清单。每块都能回到具体采集项与官方条款。</p>
           </div>
 
           <div class="result-head" id="result-head" data-anchor="sec-overview" hidden>
@@ -199,6 +199,7 @@
               <a href="#sec-pathway"><span class="n">二</span>改造路径</a>
               <a href="#sec-ranking"><span class="n">三</span>投入产出</a>
               <a href="#sec-policy"><span class="n">四</span>政策依据</a>
+              <a href="#sec-project-plan"><span class="n">五</span>执行清单</a>
             </nav>
 
             <div class="result-body" id="output-panel">
@@ -237,6 +238,15 @@
                   <span class="sub" id="sub-policy"></span>
                 </div>
                 <div id="out-policy"></div>
+              </section>
+
+              <section class="out-section" id="sec-project-plan" aria-labelledby="h-project-plan">
+                <div class="out-head">
+                  <span class="n">五</span>
+                  <h3 id="h-project-plan">改造执行清单与验收口径</h3>
+                  <span class="sub" id="sub-project-plan"></span>
+                </div>
+                <div id="out-project-plan"></div>
               </section>
 
               <details class="assumptions" id="sec-assumptions">
@@ -281,6 +291,7 @@
     <button type="button" data-q="这条结论卡在哪条判据上？">结论依据</button>
     <button type="button" data-q="为什么这样排序，先做第一步的理由是什么？">排序理由</button>
     <button type="button" data-q="这些数字是怎么算出来的？">数字来历</button>
+    <button type="button" data-q="执行清单里的验收口径和政策上限是怎么确定的？">验收与政策</button>
   </div>
   <form id="report-form" class="mini-agent__form" autocomplete="off">
     <label class="sr-only" for="report-input">向报告 Agent 提问</label>
@@ -293,8 +304,8 @@
 <script src="assets/engine.js?v=20261108"></script>
 <script src="assets/provenance.js?v=20261108"></script>
 <script src="assets/ai-card.js?v=20261110c"></script>
-<script src="assets/app.js?v=20261110e"></script>
-<script src="assets/report-reader.js?v=20261110f"></script>
+<script src="assets/app.js?v=20261214"></script>
+<script src="assets/report-reader.js?v=20261214"></script>
 <script src="assets/mobile-nav.js?v=20261114"></script>
 <script src="assets/reveal.js?v=20261110"></script>
 <script src="assets/header.js?v=20261116"></script>

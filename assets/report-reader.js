@@ -13,6 +13,7 @@
     { id: "sec-pathway", label: "二 · 改造路径", sub: "#out-pathway" },
     { id: "sec-ranking", label: "三 · 投入产出", sub: "#out-ranking" },
     { id: "sec-policy", label: "四 · 政策依据", sub: "#out-policy" },
+    { id: "sec-project-plan", label: "五 · 执行清单", sub: "#out-project-plan" },
     { id: "sec-assumptions", label: "附 · 口径与假设" },
   ];
 
