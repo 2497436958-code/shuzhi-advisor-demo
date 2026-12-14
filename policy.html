@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政策坐标 · 数改指导智能体</title>
+<meta name="description" content="支撑诊断结论的 2025—2026 年官方政策与数据：每条都能打开原文核对。">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261110">
+<link rel="stylesheet" href="assets/redesign.css?v=20261110">
+<link rel="stylesheet" href="assets/motion-hero.css?v=20261110">
+<link rel="stylesheet" href="assets/spectacle.css?v=20261110">
+<link rel="stylesheet" href="assets/cinematic-scene.css?v=20261110">
+<link rel="stylesheet" href="assets/typography.css?v=20261110">
+<link rel="stylesheet" href="assets/continuity.css?v=20261110">
+<link rel="stylesheet" href="assets/chapter-film.css?v=20261110">
+<link rel="stylesheet" href="assets/scenario-gallery.css?v=20261110">
+<link rel="stylesheet" href="assets/hero-editorial.css?v=20261110">
+<link rel="stylesheet" href="assets/subpage.css?v=20261110">
+<style>
+/* 页头：返回在左，标题居中放大 */
+.policy-bar .subpage-bar-head { position: relative; justify-content: center; min-height: 64px; }
+.policy-bar .subpage-back { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+.policy-bar .subpage-title { font-size: clamp(36px, 4.2vw, 56px); line-height: 1.1; margin: 0; }
+.page-highlights .policy-bar { margin-bottom: 18px; pointer-events: auto; }
+
+.policy-shell { max-width: 1180px; margin: 0 auto; padding: 8px var(--gutter) 72px; }
+
+/* 数字滑轮：从右到左持续缓慢流动 */
+.policy-carousel {
+  position: relative;
+  margin: 4px 0 34px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 94%, transparent);
+}
+.policy-track {
+  display: flex;
+  width: max-content;
+  animation: policy-flow var(--flow, 96s) linear infinite;
+  will-change: transform;
+}
+.policy-carousel:hover .policy-track,
+.policy-carousel:focus-within .policy-track { animation-play-state: paused; }
+@keyframes policy-flow {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.policy-stat {
+  flex: 0 0 clamp(240px, 24vw, 292px);
+  padding: 24px 22px 26px;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(7,25,41,.88), rgba(12,34,51,.79));
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, background .35s ease;
+}
+.policy-stat:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(160deg, rgba(12,37,56,.95), rgba(16,47,67,.9));
+  box-shadow: 0 18px 40px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(237,168,90,.16), 0 0 30px rgba(237,168,90,.14);
+  z-index: 3;
+}
+.policy-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.2vw, 36px);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--brass);
+}
+.policy-stat span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--ink); }
+.policy-stat em { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 13.5px; font-style: normal; line-height: 1.7; color: var(--ink-4); }
+
+/* 表格 */
+.policy-tools { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin: 0 0 10px; }
+.policy-tools a, .policy-tools span {
+  font-family: var(--font-body); font-size: 13.5px; color: var(--ink-4);
+  text-decoration: none; letter-spacing: .02em;
+}
+.policy-tools a:hover { color: var(--brass); }
+.policy-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.policy-table th {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-2);
+  letter-spacing: .06em;
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--line-2);
+}
+.policy-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.7;
+  text-align: center;
+  vertical-align: middle;
+}
+.policy-table th:nth-child(1), .policy-table td:nth-child(1) { width: 96px; }
+.policy-table th:nth-child(3), .policy-table td:nth-child(3) { width: 210px; }
+.policy-table th:nth-child(4), .policy-table td:nth-child(4) { width: 116px; }
+.policy-table td:nth-child(2) { text-align: left; }
+.policy-table td.policy-file {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.policy-table td.policy-file a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(237,168,90,.35); }
+.policy-table td.policy-file a:hover { color: var(--brass); border-bottom-color: var(--brass); }
+.policy-file-row { display: flex; align-items: baseline; gap: 14px; }
+.policy-file-row > a:first-child { flex: 1 1 auto; }
+.policy-dl {
+  flex: 0 0 auto;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--ink-4);
+  text-decoration: none;
+  border: 1px solid var(--line-2);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.policy-dl:hover { color: var(--brass); border-color: rgba(237,168,90,.5); }
+.policy-id { font-family: var(--font-mono); color: var(--ink-4); font-size: 14px; }
+.policy-table tr:hover td { background: var(--paper-2); }
+
+/* 本页正文整体放大 */
+.policy-shell p, .policy-shell li, .policy-shell td, .policy-shell th { font-size: max(15px, 1em); }
+
+@media (max-width: 860px) {
+  .policy-bar .subpage-bar-head { justify-content: flex-start; }
+  .policy-bar .subpage-back { position: static; transform: none; }
+  .policy-bar .subpage-title { font-size: 34px; }
+  .policy-stat { flex-basis: 78vw; }
+  .policy-tools { justify-content: flex-start; flex-wrap: wrap; }
+  .policy-table, .policy-table tbody, .policy-table tr, .policy-table td { display: block; width: 100%; }
+  .policy-table thead { display: none; }
+  .policy-table tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .policy-table td { padding: 3px 0; border: 0; text-align: left; }
+  .policy-table td:nth-child(1), .policy-table td:nth-child(3), .policy-table td:nth-child(4) { width: auto; }
+  .policy-table td.policy-id { color: #8fa6b8; font-size: 13px; }
+  .policy-file-row { flex-direction: column; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .policy-track { animation: none; }
+}
+</style>
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
+<link rel="stylesheet" href="assets/environment.css?v=20261110">
+<link rel="stylesheet" href="assets/blocks.css?v=20261112">
+</head>
+<body class="page-highlights">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
+      <span class="brand-text">
+        <span class="brand-name">数改指导智能体</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="index.html#method">评测方法</a>
+      <a href="index.html#scenario-atlas">应用场景</a>
+      <a href="highlights.html">工具亮点</a>
+      <a href="policy.html" class="is-current" aria-current="page">政策坐标</a>
+      <a href="report.html">示例报告</a>
+      <a href="ask.html">智能问答</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="subpage-bar policy-bar" aria-label="页面标题">
+    <div class="subpage-bar-head">
+      <a class="subpage-back" href="index.html"><span aria-hidden="true">←</span> 返回首页</a>
+      <h1 class="subpage-title">政策坐标</h1>
+    </div>
+  </section>
+  <div class="policy-shell">
+    <div class="policy-carousel" aria-label="关键数据，持续滚动">
+      <div class="policy-track">
+        <article class="policy-stat"><strong>89.6%</strong><span>规上工业企业开展数字化改造比例</span><em>2025-12 · 中国信通院《制造业数字化转型发展报告（2025 年）》</em></article>
+        <article class="policy-stat"><strong>57.7%</strong><span>数字化生产设备普及率</span><em>2025 年底 · 《数字中国发展报告（2025 年）》</em></article>
+        <article class="policy-stat"><strong>68.6%</strong><span>重点工业企业关键工序数控化率</span><em>2025 年底 · 《数字中国发展报告（2025 年）》</em></article>
+        <article class="policy-stat"><strong>70%</strong><span>2027 年智能终端与智能体应用普及率目标</span><em>2025-08-26 · 国务院《关于深入实施“人工智能+”行动的意见》</em></article>
+        <article class="policy-stat"><strong>90%</strong><span>2030 年智能终端与智能体应用普及率目标</span><em>2025-08-26 · 国务院《关于深入实施“人工智能+”行动的意见》</em></article>
+        <article class="policy-stat"><strong>1000 个</strong><span>2027 年高水平工业智能体目标</span><em>2025-12-25 · 工信部联科〔2025〕279 号</em></article>
+        <article class="policy-stat"><strong>500 个</strong><span>2027 年典型应用场景推广目标</span><em>2025-12-25 · 工信部联科〔2025〕279 号</em></article>
+        <article class="policy-stat"><strong>100 个</strong><span>2027 年工业领域高质量数据集目标</span><em>2025-12-25 · 工信部联科〔2025〕279 号</em></article>
+        <article class="policy-stat"><strong>1000 家</strong><span>2027 年标杆企业选树目标</span><em>2025-12-25 · 工信部联科〔2025〕279 号</em></article>
+        <article class="policy-stat"><strong>100 个</strong><span>2028 年智能体软件标杆应用目标</span><em>2026-09-11 · 工信部《“人工智能+软件”专项行动实施方案》</em></article>
+        <article class="policy-stat"><strong>15.48 万亿元</strong><span>2025 年软件和信息技术服务业收入</span><em>2026-09-11 · 工信部新闻发布会</em></article>
+        <article class="policy-stat"><strong>85 家</strong><span>中国灯塔工厂（全球 201 家）</span><em>2025-09 · 世界经济论坛与麦肯锡第 14 批</em></article>
+        <article class="policy-stat"><strong>3000 家</strong><span>湖南 2025 年度评估诊断量</span><em>2025-10-10 · 湘工信人工智能〔2025〕358 号</em></article>
+        <article class="policy-stat"><strong>285 项</strong><span>2025 年人工智能应用典型案例</span><em>2026-07-14 · 工信厅科函〔2026〕340 号</em></article>
+        <article class="policy-stat"><strong>26 个</strong><span>中小企业数字化转型试点城市</span><em>2025-12-17 · 湖南省工信厅（工信部中小企业局）</em></article>
+        <article class="policy-stat"><strong>50 个</strong><span>试点城市细分行业实践样本</span><em>2025-12-17 · 湖南省工信厅（工信部中小企业局）</em></article>
+        <article class="policy-stat"><strong>30 万元</strong><span>中山二级改造项目最高补助</span><em>2026-02-02 · 中山市中小企业数字化转型专项资金细则</em></article>
+        <article class="policy-stat"><strong>100 万元</strong><span>中山三级改造项目最高补助</span><em>2026-02-02 · 中山市中小企业数字化转型专项资金细则</em></article>
+        <article class="policy-stat"><strong>1.76 万家</strong><span>国家级专精特新“小巨人”企业</span><em>2025-11 · 人民日报（工信部数据）</em></article>
+        <article class="policy-stat"><strong>47 家</strong><span>跨行业跨领域工业互联网平台</span><em>2025 · 工业和信息化部名单</em></article>
+        <article class="policy-stat"><strong>340 家</strong><span>有影响力的工业互联网平台</span><em>2025 · 《数字中国发展报告（2025 年）》</em></article>
+        <article class="policy-stat"><strong>34 个</strong><span>2025 年第三批数字化转型试点城市</span><em>财办建〔2025〕20 号</em></article>
+      </div>
+    </div>
+    <table class="policy-table">
+      <thead><tr><th>编号</th><th>文件</th><th>发布机关</th><th>日期</th></tr></thead>
+      <tbody>
+        <tr><td class="policy-id">AIMP-007</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-007">工业和信息化部关于印发《“人工智能+软件”专项行动实施方案》的通知</a><a class="policy-dl" href="official/policies/AIMP-007.html" download>下载</a></div></td><td>工业和信息化部</td><td>2026-09-11</td></tr>
+        <tr><td class="policy-id">AIMP-013</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-013">工业和信息化部等六部门办公厅（综合司）关于开展2026年度智能工厂梯度培育行动的通知</a><a class="policy-dl" href="official/policies/AIMP-013.html" download>下载</a></div></td><td>工业和信息化部等六部门</td><td>2026-07-15</td></tr>
+        <tr><td class="policy-id">AIMP-011</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-011">工业和信息化部办公厅关于印发2025年人工智能应用典型案例名单的通知</a><a class="policy-dl" href="official/policies/AIMP-011.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2026-07-14</td></tr>
+        <tr><td class="policy-id">AIMP-006</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-006">工业和信息化部办公厅关于印发《工业场景数据要素应用参考指引》的通知</a><a class="policy-dl" href="official/policies/AIMP-006.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2026-04-20</td></tr>
+        <tr><td class="policy-id">AIMP-014</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-014">工业和信息化部办公厅关于公布面向人工智能赋能的高质量行业数据集建设先行先试联合体名单的通知</a><a class="policy-dl" href="official/policies/AIMP-014.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2026-04-01</td></tr>
+        <tr><td class="policy-id">AIMP-005</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-005">工业和信息化部办公厅关于启动工业数据筑基行动 开展面向人工智能赋能的高质量行业数据集建设先行先试的通知</a><a class="policy-dl" href="official/policies/AIMP-005.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2026-02-12</td></tr>
+        <tr><td class="policy-id">AIMP-012</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-012">工业和信息化部办公厅关于启动工业数据筑基行动 开展面向人工智能赋能的高质量行业数据集建设先行先试的通知</a><a class="policy-dl" href="official/policies/AIMP-012.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2026-02-12</td></tr>
+        <tr><td class="policy-id">AIMP-015</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-015">中山市工业和信息化局关于印发《中山市中小企业数字化转型城市试点专项资金项目实施细则（2026年版）》的通知</a><a class="policy-dl" href="official/policies/AIMP-015.html" download>下载</a></div></td><td>中山市工业和信息化局</td><td>2026-02-02</td></tr>
+        <tr><td class="policy-id">AIMP-003</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-003">工业和信息化部等八部门关于印发《“人工智能+制造”专项行动实施意见》的通知</a><a class="policy-dl" href="official/policies/AIMP-003.html" download>下载</a></div></td><td>工业和信息化部等八部门</td><td>2025-12-25</td></tr>
+        <tr><td class="policy-id">AIMP-008</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-008">工业和信息化部等八部门关于印发《“人工智能+制造”专项行动实施意见》的通知</a><a class="policy-dl" href="official/policies/AIMP-008.html" download>下载</a></div></td><td>工业和信息化部等八部门</td><td>2025-12-25</td></tr>
+        <tr><td class="policy-id">AIMP-017</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-017">关于组织学习《中小企业数字化转型试点城市细分行业样本参考（第一批）》的通知</a><a class="policy-dl" href="official/policies/AIMP-017.html" download>下载</a></div></td><td>湖南省工业和信息化厅</td><td>2025-12-17</td></tr>
+        <tr><td class="policy-id">AIMP-016</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-016">关于组织开展2025年“智赋万企”制造业数字化转型评估诊断工作的通知</a><a class="policy-dl" href="official/policies/AIMP-016.html" download>下载</a></div></td><td>湖南省工业和信息化厅</td><td>2025-10-10</td></tr>
+        <tr><td class="policy-id">AIMP-002</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-002">国务院关于深入实施“人工智能+”行动的意见</a><a class="policy-dl" href="official/policies/AIMP-002.html" download>下载</a></div></td><td>国务院</td><td>2025-08-26</td></tr>
+        <tr><td class="policy-id">AIMP-009</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-009">国务院关于深入实施“人工智能+”行动的意见</a><a class="policy-dl" href="official/policies/AIMP-009.html" download>下载</a></div></td><td>国务院</td><td>2025-08-21</td></tr>
+        <tr><td class="policy-id">AIMP-010</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-010">六部门关于开展2025年度智能工厂梯度培育行动的通知</a><a class="policy-dl" href="official/policies/AIMP-010.html" download>下载</a></div></td><td>工业和信息化部等六部门</td><td>2025-06-19</td></tr>
+        <tr><td class="policy-id">AIMP-004</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-004">北京市经济和信息化局关于印发《北京市人工智能赋能新型工业化行动方案（2025年）》的通知</a><a class="policy-dl" href="official/policies/AIMP-004.html" download>下载</a></div></td><td>北京市经济和信息化局</td><td>2025-06-05</td></tr>
+        <tr><td class="policy-id">AIMP-001</td><td class="policy-file"><div class="policy-file-row"><a href="policy-reader.html?doc=AIMP-001">工业和信息化部办公厅关于印发《智能制造典型场景参考指引（2025年版）》的通知</a><a class="policy-dl" href="official/policies/AIMP-001.html" download>下载</a></div></td><td>工业和信息化部办公厅</td><td>2025-04-19</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</main>
+<script src="assets/reveal.js?v=20261110"></script>
+<script>
+(() => {
+  const track = document.querySelector(".policy-track");
+  const carousel = document.querySelector(".policy-carousel");
+  if (!track || !carousel) return;
+
+  // 复制一份卡片，配合 translateX(-50%) 无缝衔接
+  [...track.children].forEach((node) => {
+    const copy = node.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+    track.appendChild(copy);
+  });
+
+  // 按内容宽度定速：每秒约 46px
+  const setSpeed = () => {
+    const half = track.scrollWidth / 2;
+    if (!half) return;
+    carousel.style.setProperty("--flow", Math.round(half / 46) + "s");
+  };
+  setSpeed();
+  window.addEventListener("resize", setSpeed);
+})();
+</script>
+<script src="assets/header.js?v=20261116"></script>
+<script src="assets/mobile-nav.js?v=20261114"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
+</body>
+</html>

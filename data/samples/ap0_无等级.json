@@ -1,8 +1,8 @@
 {
-  "name": "ap0_无等级.json",
-  "note": "全项最简作答，用于验证「无等级」判定与最低门槛提示",
+  "name": "临安久合精工",
+  "note": "12 台机床全部未联网、无采集，故障与保养记在纸质台账上",
   "profile": {
-    "name": "ap0_无等级.json",
+    "name": "临安久合精工有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -61,7 +61,7 @@
   },
   "result": {
     "profile": {
-      "name": "ap0_无等级.json",
+      "name": "临安久合精工有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

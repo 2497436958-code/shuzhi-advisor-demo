@@ -1,8 +1,8 @@
 {
-  "name": "ap1_只买设备不联网.json",
-  "note": "反模式 AP1：设备数字化率 (60%,100%]、设备联网率 [0-10%]",
+  "name": "宁波北仑泰隆机械",
+  "note": "设备新、接口全，联网 0 台、采集 0 点，数据一条没出来",
   "profile": {
-    "name": "ap1_只买设备不联网.json",
+    "name": "宁波北仑泰隆机械有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -87,7 +87,7 @@
   },
   "result": {
     "profile": {
-      "name": "ap1_只买设备不联网.json",
+      "name": "宁波北仑泰隆机械有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

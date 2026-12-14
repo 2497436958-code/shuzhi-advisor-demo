@@ -158,6 +158,10 @@
     bindChrome();
     try {
       state.criteria = await fetchJSON("data/criteria.json");
+  // 供 ai-card 把场景编号写成「S08 设备管理」
+  window.__scenarioNames = Object.fromEntries(
+    ((state.criteria && state.criteria.scenarios) || []).map((s) => [s.id, s.name])
+  );
       const listing = await fetchJSON("data/fixtures.json");
       state.fixtures = listing.fixtures || [];
       try {
@@ -858,8 +862,8 @@
       ["多角色协商", deliberation.status || "—", deliberation.reasons || "未触发额外复核", deliberation.recommendation ? `建议：${deliberation.recommendation}` : "—"],
     ];
     const grid = el("div", { class: "ai-visibility-grid" });
-    cards.forEach(([label, value, detail, note]) => {
-      grid.appendChild(el("article", { class: "ai-visibility-card" }, [
+    cards.forEach(([label, value, detail, note], index) => {
+      grid.appendChild(el("article", { class: "ai-visibility-card reveal", style: `--d:${index * 80}ms` }, [
         el("span", { class: "ai-visibility-label", text: label }),
         el("strong", { class: "ai-visibility-value", text: value }),
         el("span", { class: "ai-visibility-detail", text: detail }),
@@ -901,20 +905,7 @@
     }
 
     const strip = $("#judge-strip");
-    strip.textContent = "";
-    (result.level_judgement || []).forEach((judgement, index) => {
-      const node = el("div", {
-        class: "judge reveal " + (judgement.satisfied ? "ok" : "miss"),
-        style: `--d:${index * 70}ms`,
-        title: judgement.note,
-      }, [
-        el("span", { class: "lv", text: `${judgement.level} 级` }),
-        el("span", { class: "nm", text: judgement.name }),
-        el("span", { class: "st", text: judgement.satisfied ? "达标" : "未达标" }),
-      ]);
-      strip.appendChild(node);
-      revealNow(node, index * 70);
-    });
+    if (strip) { strip.textContent = ""; strip.hidden = true; }
   }
 
   /* 一条结论的溯源包：依据清单 + 七项字段（供 ai-card / provenance 使用） */
@@ -942,7 +933,7 @@
         { label: "数据质量", value: `依据 ${refs.length} 条，其中官方原文 ${official} 条；官方口径逐字转写，可用 tools/check_official_doc.py 回查` },
         { label: "原始数据", value: raw || "—" },
         { label: "处理方法", value: basis || entry.basis_kind || "—" },
-        { label: "判据版本", value: "《中小企业数字化水平评测指标（2024 年版）》工信厅企业〔2024〕56 号" },
+        { label: "指标依据", value: "当前公开正式指标（现行版本：2024 年版）；最新政策用于解释，不改变评分公式" },
       ],
     };
   }
@@ -1076,13 +1067,25 @@
       const targetId = String(step.target_scenario || "").split(" ")[0];
       addPair("目标场景", `${targetId}${(step.target_items || []).length
         ? `　关联采集项 ${step.target_items.join("、")}` : ""}`);
-      if (step.cost_range) {
-        addPair("投入区间", `${fmt(step.cost_range[0], 1)} — ${fmt(step.cost_range[1], 1)} 万元/年（估算）`);
-      }
       if ((step.depends_on || []).length) {
         addPair("前置依赖", step.depends_on.map((n) => `第 ${n} 步`).join("、"));
       } else if (step.step > 1) {
         addPair("前置依赖", "无（可与前序并行）");
+      }
+      if ((step.case_refs || []).length) {
+        const row = el("div", { class: "pair" }, [el("dt", { text: "参考案例" })]);
+        const dd = el("dd", { class: "step-cases" });
+        step.case_refs.forEach((id, i) => {
+          if (i) dd.appendChild(document.createTextNode("　"));
+          dd.appendChild(el("a", {
+            href: "ask.html?q=" + encodeURIComponent(`案例 ${id} 的做法能不能用在我这里`),
+            target: "_blank",
+            rel: "noopener",
+            text: id,
+          }));
+        });
+        row.appendChild(dd);
+        pairs.appendChild(row);
       }
       card.appendChild(pairs);
 
@@ -1111,10 +1114,7 @@
         card.appendChild(cause);
       }
 
-      card.appendChild(el("div", { class: "step-accept" }, [
-        el("b", { text: "验收口径" }),
-        step.acceptance,
-      ]));
+      card.appendChild(renderAcceptance(step));
 
       if ((step.evidence_refs || []).length) {
         card.appendChild(renderEvidence(step.evidence_refs));
@@ -1126,6 +1126,44 @@
 
     host.appendChild(timeline);
     setupTimeline();
+  }
+
+  /* 验收口径：拆成分层递进的带圈序号，一层一层往下 */
+  const CIRCLED_ACCEPT = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
+
+  function splitAcceptance(text) {
+    const raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return [];
+    return raw
+      .split(/；|;/)
+      .map((part) => part.replace(/^[。；;\s]+|[。；;\s]+$/g, "").trim())
+      .filter(Boolean)
+      .slice(0, 8);
+  }
+
+  function renderAcceptance(step) {
+    const box = el("div", { class: "step-accept" }, [el("b", { text: "验收口径" })]);
+    const parts = splitAcceptance(step.acceptance);
+    if (!parts.length) return box;
+
+    const chain = el("ol", { class: "accept-chain" });
+    parts.forEach((text, index) => {
+      const li = el("li", {});
+      li.appendChild(el("span", { class: "cir", text: CIRCLED_ACCEPT[index] || String(index + 1) }));
+      const body = el("div", { class: "accept-text" });
+      // 「场景 S11「采购管理」达到 2 级，按附件（二）判定要求逐条核对：xxx」→ 目标一行、判定要求一行
+      const m = text.match(/^(.*?核对：)(.+)$/);
+      if (m) {
+        body.appendChild(el("span", { class: "accept-goal", text: m[1].replace(/核对：$/, "").trim() }));
+        body.appendChild(el("span", { class: "accept-req", text: m[2].trim() }));
+      } else {
+        body.textContent = text;
+      }
+      li.appendChild(body);
+      chain.appendChild(li);
+    });
+    box.appendChild(chain);
+    return box;
   }
 
   function renderRanking(result) {
@@ -1307,8 +1345,7 @@
       const card = el("div", { class: "policy-card reveal", style: `--d:${index * 40}ms` });
       card.appendChild(el("h4", { text: note.doc }));
       const meta = el("ul", { class: "diag-meta" });
-      if (note.role) meta.appendChild(el("li", {}, ["性质 ", el("b", { text: note.role })]));
-      if (note.window) meta.appendChild(el("li", {}, ["窗口 ", el("b", { text: note.window })]));
+      if (note.window) meta.appendChild(el("li", {}, ["时间 ", el("b", { text: note.window })]));
       if (note.issuer) meta.appendChild(el("li", {}, ["发文 ", el("b", { text: note.issuer })]));
       if (note.covers_step) meta.appendChild(el("li", {}, ["对应第 ", el("b", { text: String(note.covers_step) }), " 步"]));
       card.appendChild(meta);
@@ -1473,7 +1510,7 @@
       if (progress) progress.hidden = false;
       updateProgress();
       navigateTo(panel);
-    } else if (mode === "demo") {
+    } else if (mode === "demo" || document.body.classList.contains("page-report")) {
       const preferred = state.fixtures.find((f) => f.name.startsWith("ap1")) || state.fixtures[0];
       const select = $("#fixture-select");
       if (!preferred) return;

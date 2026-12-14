@@ -138,8 +138,12 @@ main {
   --journey-progress: 0%;
   position: fixed; top: 51%; left: 14px; transform: translateY(-50%) translateX(-8px);
   z-index: 55; display: flex; flex-direction: column; gap: 14px;
-  opacity: 0; pointer-events: none;
   transition: opacity 360ms ease,transform 360ms ease;
+}
+
+/* 无脚本时保持可见；只有 js 在时才由脚本接管 */
+html.js .journey-rail:not(.is-visible) {
+  opacity: 0; pointer-events: none;
 }
 .journey-rail.is-visible { opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0); }
 .journey-rail-line {

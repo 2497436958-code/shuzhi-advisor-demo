@@ -1,8 +1,8 @@
 {
-  "name": "baseline_二级规范级.json",
-  "note": "对照样例：规范级企业，不命中任何反模式",
+  "name": "嘉兴华翔精密制造",
+  "note": "对照组：20 台主要设备联网 12 台、OEE 68.4%，短板在分析与协同",
   "profile": {
-    "name": "baseline_二级规范级.json",
+    "name": "嘉兴华翔精密制造有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -87,7 +87,7 @@
   },
   "result": {
     "profile": {
-      "name": "baseline_二级规范级.json",
+      "name": "嘉兴华翔精密制造有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

@@ -137,7 +137,7 @@
     });
 
     card.appendChild(el("div", { class: "ai-card__head" }, [
-      el("span", { class: "ai-card__kind", text: entry.bottleneck_type || "瓶颈" }),
+      el("span", { class: "ai-card__kind", text: String(entry.bottleneck_type || "瓶颈").split("·")[0].trim() }),
       strength({ official, own: refs.length - official }),
     ]));
 
@@ -165,17 +165,25 @@
     }
 
     const facts = el("p", { class: "ai-card__facts" });
-    if ((entry.hit_items || []).length) {
-      facts.appendChild(el("span", {}, ["命中采集项 ", el("b", { text: entry.hit_items.join("、") })]));
-    }
     if ((entry.hit_scenarios || []).length) {
-      facts.appendChild(el("span", {}, ["命中场景 ", el("b", { text: entry.hit_scenarios.join("、") })]));
+      const names = window.__scenarioNames || {};
+      const label = entry.hit_scenarios
+        .map((id) => (names[id] ? `${id} ${names[id]}` : id))
+        .join("、");
+      facts.appendChild(el("span", {}, ["命中场景 ", el("b", { text: label })]));
     }
     if (typeof entry.max_score_gain === "number" && entry.max_score_gain > 0) {
       facts.appendChild(el("span", {}, ["可提升上限 ", el("b", { text: entry.max_score_gain.toFixed(2) + " 分" })]));
     }
     if (entry.case_ref) {
-      facts.appendChild(el("span", {}, ["案例 ", el("b", { text: entry.case_ref })]));
+      const link = el("a", {
+        class: "ai-card__case",
+        href: "ask.html?q=" + encodeURIComponent("案例 " + entry.case_ref + " 的做法能不能用在我这里"),
+        target: "_blank",
+        rel: "noopener",
+        title: "打开智能问答查看这个案例",
+      }, ["案例 ", el("b", { text: entry.case_ref })]);
+      facts.appendChild(link);
     }
     if (facts.childNodes.length) card.appendChild(facts);
 

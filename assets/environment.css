@@ -1,0 +1,46 @@
+/* These media-query fallbacks also work without JavaScript. */
+.ask-grid > *, .ask-side > * { min-width: 0; overflow-wrap: anywhere; }
+html[data-input="touch"] :is(button, .topnav a, input, select) { min-height: 44px; }
+
+/* 首屏评分说明在窄屏保持单行，随可用宽度收缩字号而不折行。 */
+.hero .eyebrow {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: clamp(10px, 3.1vw, 16px);
+  line-height: 1.2;
+  letter-spacing: clamp(0, .08vw, .07em);
+}
+.hero .eyebrow-year { font-size: clamp(13px, 4vw, 20px); flex: 0 0 auto; }
+.hero .eyebrow-divider { flex: 0 0 clamp(12px, 5vw, 30px); }
+@media (max-width: 420px) {
+  .hero .eyebrow { gap: clamp(6px, 2vw, 9px); font-size: clamp(8px, 2.8vw, 11px); }
+  .hero .eyebrow-year { font-size: clamp(11px, 3.8vw, 15px); }
+}
+
+/* 三项说明在窄屏单行显示，空间不足时缩小文字。 */
+@media (max-width: 480px) {
+  .hero .hero-facts { display:flex; flex-wrap:nowrap; gap:0; max-width:none; }
+  .hero .hero-fact { flex:1 1 0; min-width:0; padding-inline:clamp(5px, 2.6vw, 13px); }
+  .hero .hero-fact > span { white-space:nowrap; font-size:clamp(7px, 2.55vw, 10px); letter-spacing:0; }
+}
+html[data-input="touch"] :is(input, select, textarea) { font-size: 16px; }
+html[data-effects="reduced"] :is(#hero-cinema, #hero-particles) { display: none; }
+html[data-effects="reduced"] *, html[data-effects="reduced"] *::before, html[data-effects="reduced"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+@media (pointer: coarse) {
+  :is(button, .topnav a, input, select) { min-height: 44px; }
+  :is(input, select, textarea) { font-size: 16px; }
+}
+@media (max-width: 720px) {
+  .topbar-inner { flex-wrap: wrap; gap: 8px; padding-inline: max(12px, env(safe-area-inset-left)); }
+  .topnav { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+  .topnav a { flex-shrink: 0; display: inline-flex; align-items: center; }
+  .ask-grid, .ask-chat, .ask-side, .ask-composer { min-width: 0; }
+  .ask-composer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .ask-composer input { min-width: 0; font-size: 16px; }
+  .ask-flow { min-height: 200px; max-height: min(60dvh, var(--app-height, 600px)); overflow-y: auto; }
+  .bubble { overflow-wrap: anywhere; }
+  .bubble pre { max-width: 100%; overflow-x: auto; }
+  dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+}

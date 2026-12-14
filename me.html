@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人信息 · 数改指导智能体</title>
+<meta name="description" content="查看登录身份、修改称呼、管理本机导入的企业资料与开场动效设置，或退出登录并重置本站数据。">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261108">
+<link rel="stylesheet" href="assets/redesign.css?v=20261108">
+<link rel="stylesheet" href="assets/typography.css?v=20261108">
+<link rel="stylesheet" href="assets/subpage.css?v=20261108">
+<link rel="stylesheet" href="assets/environment.css?v=20261110">
+<script src="assets/environment.js?v=20261110"></script>
+<link rel="stylesheet" href="assets/mobile.css?v=20261115b">
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
+<link rel="stylesheet" href="assets/me/me.css?v=20261114">
+</head>
+<body class="page-me">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
+      <span class="brand-text">
+        <span class="brand-name">数改指导智能体</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="index.html#method">评测方法</a>
+      <a href="index.html#scenario-atlas">应用场景</a>
+      <a href="highlights.html">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
+      <a href="report.html">示例报告</a>
+      <a href="ask.html">智能问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="me-main">
+
+  <section class="subpage-bar" aria-label="页面标题">
+    <div class="subpage-bar-head">
+      <a class="subpage-back" href="index.html"><span aria-hidden="true">←</span> 返回首页</a>
+      <h1 class="subpage-title">个人信息</h1>
+    </div>
+    <p class="subpage-lede" id="me-lede">账号、企业资料与开场设置。这些内容只存在这台浏览器里，不上传服务器。</p>
+  </section>
+
+  <div class="me-grid">
+
+    <section class="me-card" aria-labelledby="me-account-title">
+      <span class="me-kicker">Account</span>
+      <h2 id="me-account-title">登录身份</h2>
+      <p class="me-note">称呼只用来标识这次访问，出现在问答页的会话记录里，不做权限隔离。</p>
+      <label class="me-field">称呼
+        <input id="me-name" type="text" maxlength="24" autocomplete="nickname" placeholder="例：王工 / 李评委">
+      </label>
+      <p class="me-meta">登录时间 <b id="me-since">—</b></p>
+      <div class="me-row">
+        <button class="me-btn" type="button" id="me-save">保存称呼</button>
+        <span class="me-status" id="me-save-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="me-card" aria-labelledby="me-kb-title">
+      <span class="me-kicker">Enterprise files</span>
+      <h2 id="me-kb-title">企业资料</h2>
+      <p class="me-note">在「导入企业资料」里导入的设备台账、工单、质检记录等，会先落到这台浏览器，问答与诊断优先用它们。</p>
+      <div id="me-kb-body">
+        <p class="me-kb-empty">还没有导入企业资料。</p>
+      </div>
+      <div class="me-actions">
+        <a class="me-btn" href="import.html">去导入企业资料</a>
+        <button class="me-btn me-btn--ghost" type="button" id="me-kb-clear" hidden>清空本机资料</button>
+      </div>
+      <span class="me-status" id="me-kb-status" role="status" aria-live="polite"></span>
+    </section>
+
+    <section class="me-card" aria-labelledby="me-anim-title">
+      <span class="me-kicker">Motion</span>
+      <h2 id="me-anim-title">开场动画</h2>
+      <p class="me-note">关掉后，下次打开站点直接进入登录卡，不再播放四幕动画。系统开启「减少动态效果」时也会自动跳过。</p>
+      <label class="me-toggle">
+        <input type="checkbox" id="me-anim" checked>
+        <span>进入站点时播放开场动画</span>
+      </label>
+      <span class="me-status" id="me-anim-status" role="status" aria-live="polite"></span>
+    </section>
+
+    <section class="me-card me-card--danger" aria-labelledby="me-exit-title">
+      <span class="me-kicker">Session</span>
+      <h2 id="me-exit-title">退出登录</h2>
+      <p class="me-note">退出会清空本机保存的登录态、问答记录、会话记忆、导入的企业资料和大模型设置，然后回到开场动画，从登录重新开始。</p>
+      <div class="me-actions">
+        <button class="me-btn me-btn--danger" type="button" id="me-logout">退出登录并重置</button>
+      </div>
+      <span class="me-status" id="me-logout-status" role="status" aria-live="polite"></span>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><strong>数据说明</strong>：登录身份、导入的企业资料、问答记录与记忆都保存在本机浏览器（localStorage / sessionStorage），退出登录会一并清除；本站不上传这些内容。</p>
+  </div>
+</footer>
+
+<script src="assets/me/me.js?v=20261114"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
+</body>
+</html>

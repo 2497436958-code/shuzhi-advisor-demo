@@ -110,13 +110,9 @@
     else body.appendChild(el("p", { class: "provenance__note", text: "这条结论没有附带可回查依据。" }));
     panel.appendChild(body);
 
-    panel.appendChild(el("div", { class: "provenance__foot" }, [
-      el("span", { text: "依据来自官方附件原文与本项目构造判据，二者在标签上区分" }),
-      el("button", { type: "button", text: "关闭", "data-action": "close" }),
-    ]));
+    panel.appendChild(el("div", { class: "provenance__foot" }, []));
 
     panel.querySelector(".provenance__close").addEventListener("click", close);
-    panel.querySelector('[data-action="close"]').addEventListener("click", close);
 
     root.classList.add("is-open");
     document.body.style.overflow = "hidden";

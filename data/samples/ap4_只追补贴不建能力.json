@@ -1,8 +1,8 @@
 {
-  "name": "ap4_只追补贴不建能力.json",
-  "note": "反模式 AP4：投入占比 (40%,60%]，但总分够不到规范级",
+  "name": "湖州恒晟木业",
+  "note": "两轮改造累计拿补助 86 万元，扫码枪 12 把只用 5 把，MES 只开一屏",
   "profile": {
-    "name": "ap4_只追补贴不建能力.json",
+    "name": "湖州恒晟木业有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -79,7 +79,7 @@
   },
   "result": {
     "profile": {
-      "name": "ap4_只追补贴不建能力.json",
+      "name": "湖州恒晟木业有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

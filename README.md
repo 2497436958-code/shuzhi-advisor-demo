@@ -5,6 +5,8 @@
 
 ```
 index.html            页面骨架（含 16 场景雷达、章节动效挂点）
+me.html               个人信息：称呼、企业资料、开场动画开关、退出登录
+assets/me/            个人信息页脚本与样式；user-chip.js 给各页顶栏挂登录身份入口
 assets/styles.css     基础组件与设计令牌（含深色模式）
 assets/redesign.css   改版视觉层
 assets/typography.css 思源宋体/黑体 + Times 字体系统
@@ -16,6 +18,8 @@ assets/spectacle.css / .js                    16 场景雷达与滚动进度
 assets/scenario-gallery.css / scenario-atlas.js  场景配图切换与光箱
 assets/engine.js      判据引擎：计分、定级、场景缺口（可直接 require，用于回归测试）
 assets/app.js         渲染与交互
+assets/entry/entry.css / entry.js  开局动画（Three.js 四幕）+ 登录门
+assets/vendor/three.min.js          Three.js r149，本地托管，不走 CDN
 assets/img/           首屏、章节与 16 场景配图（AI 生成示意图，非实拍）
 assets/fonts/         本地 WOFF2 中文字体（含 SIL OFL 许可文本）
 data/criteria.json    官方判据（15 采集项 + 16 场景 + 四级门槛）
@@ -36,6 +40,18 @@ official/             官方 PDF 原文（证据卡"打开原文"指向它）
 python -m http.server 8000 --directory static_site
 # 打开 http://127.0.0.1:8000
 ```
+
+## 开局动画与登录门
+
+`index.html` 与 `ask.html` 的 `<body data-entry="1">` 会先播一段约 9.4 秒的四幕动画，
+再浮出登录卡；登录后本标签页（sessionStorage）不再重复校验，`ask.html` 的账号门自动跳过。
+
+- 演示账号 `judge` / 密码 `shuzhi-2026`
+- `?entry=0` 直接进站；`?entry=1` 强制重播；`?entry=1&entryDebug=1` 打开 `window.__entrySeek(秒)` 便于逐帧截图
+- 关掉动效（`prefers-reduced-motion`）、WebGL 不可用或 three.js 加载失败时，直接显示登录卡，不阻塞进站
+- 智能问答页不设登录：入口登录后写入 `advisor.ask.user`，没有就按访客身份直接开会话
+- 登录后各页顶栏出现「称呼」入口，进入 `me.html`：改称呼、看导入的企业资料、开关开场动画、退出登录
+- 退出登录会清空 `advisor.*` / `shuzhi.*` 本地数据并回到 `index.html?entry=1`，从开场动画重新开始
 
 直接双击 `index.html` 不行：`file://` 会被同源策略拦住，读不到 `data/*.json`。
 要双击看，用 `单文件版/数改指导智能体-演示.html`。

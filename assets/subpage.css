@@ -268,3 +268,25 @@
   .ai-construction-grid,
   .ai-visibility-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- 卡片进入与悬停（政策坐标 / 报告结果） ---------- */
+.policy-card {
+  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+}
+.policy-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(237,168,90,.32);
+}
+
+.ai-visibility-card {
+  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+}
+.ai-visibility-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(237,168,90,.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .policy-card, .ai-visibility-card { transition: none; }
+  .policy-card:hover, .ai-visibility-card:hover { transform: none; }
+}

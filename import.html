@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>导入企业资料 · 数改指导智能体</title>
+<meta name="description" content="把企业自有资料拖进来，智能体抽取事实、归类入知识库，并给出综合分析。">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261110">
+<link rel="stylesheet" href="assets/redesign.css?v=20261110">
+<link rel="stylesheet" href="assets/spectacle.css?v=20261110">
+<link rel="stylesheet" href="assets/cinematic-scene.css?v=20261110">
+<link rel="stylesheet" href="assets/typography.css?v=20261110">
+<link rel="stylesheet" href="assets/continuity.css?v=20261110">
+<link rel="stylesheet" href="assets/subpage.css?v=20261110">
+<link rel="stylesheet" href="assets/import.css?v=20261110e">
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
+</head>
+<body class="page-import">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
+      <span class="brand-text">
+        <span class="brand-name">数改指导智能体</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="index.html#method">评测方法</a>
+      <a href="index.html#scenario-atlas">应用场景</a>
+      <a href="highlights.html">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
+      <a href="report.html">示例报告</a>
+      <a href="ask.html" class="is-current" aria-current="page">智能问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subpage-bar" aria-label="页面标题">
+    <div class="subpage-bar-head">
+      <a class="subpage-back" href="ask.html"><span aria-hidden="true">←</span> 返回智能问答</a>
+      <h1 class="subpage-title">导入企业资料</h1>
+    </div>
+    <p class="subpage-lead">
+      把企业自己的台账、工单、检验记录、系统截图文字、政策申报材料拖进来。智能体会抽取事实条目、按类别归入知识库，
+      并给出与官方评测指标对照的综合分析。文件只在本机浏览器处理，不上传服务器。
+    </p>
+  </section>
+
+  <div class="import-shell">
+    <section class="import-drop" id="drop">
+      <input id="file" type="file" multiple accept=".md,.txt,.csv,.json,.log" hidden>
+      <p class="import-drop__title">把文件拖到这里，或<button type="button" id="pick" class="import-link">选择文件</button></p>
+      <p class="import-drop__hint">支持 .md .txt .csv .json .log；纯文本提取，不做 OCR</p>
+      <textarea id="paste" placeholder="也可以直接粘贴一段资料，例如设备台账、停机记录、投入明细…" rows="6"></textarea>
+      <div class="import-actions">
+        <button type="button" class="import-btn" id="btn-extract">提取并归类</button>
+        <button type="button" class="import-btn import-btn--ghost" id="btn-clear">清空</button>
+      </div>
+      <p class="import-status" id="status" role="status"></p>
+    </section>
+
+    <section class="import-panel" id="panel" hidden>
+      <div class="import-panel__head">
+        <h2>抽取结果</h2>
+        <span id="panel-meta"></span>
+      </div>
+
+      <div class="import-stats" id="stats"></div>
+
+      <h3 class="import-sub">事实条目 <span id="fact-count"></span></h3>
+      <ul class="import-facts" id="facts"></ul>
+
+      <h3 class="import-sub">分类分布</h3>
+      <div class="import-bars" id="bars"></div>
+
+      <div class="import-actions">
+        <button type="button" class="import-btn" id="btn-save">加入知识库</button>
+        <button type="button" class="import-btn" id="btn-analyze">生成综合分析</button>
+      </div>
+    </section>
+
+    <section class="import-panel import-analysis" id="analysis" hidden>
+      <div class="import-panel__head">
+        <h2>综合分析</h2>
+        <span id="analysis-meta"></span>
+      </div>
+      <div id="analysis-body"></div>
+    </section>
+
+    <section class="import-panel" id="kb" hidden>
+      <div class="import-panel__head">
+        <h2>已入库资料</h2>
+        <span id="kb-meta"></span>
+      </div>
+      <ul class="import-kb" id="kb-list"></ul>
+      <div class="import-actions">
+        <button type="button" class="import-btn import-btn--ghost" id="btn-wipe">清空本机知识库</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/import.js?v=20261110"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
+</body>
+</html>

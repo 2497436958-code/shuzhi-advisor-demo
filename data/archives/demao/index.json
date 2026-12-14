@@ -1,0 +1,56 @@
+{
+  "company": "温州德茂电器有限公司",
+  "slug": "demao",
+  "code": "DM",
+  "updated": "2026-09-30",
+  "note": "模拟企业档案，用于演示诊断流程，不是真实企业的工商或财务记录。",
+  "groups": [
+    {
+      "name": "经营基线",
+      "docs": [
+        { "id": "DM-BZ-01", "title": "经营基线与订单结构", "file": "data/archives/demao/经营基线与订单.md", "tag": "baseline" }
+      ]
+    },
+    {
+      "name": "设备",
+      "docs": [
+        { "id": "DM-EQ-01", "title": "设备台账", "file": "data/archives/demao/设备台账.md", "tag": "equipment" },
+        { "id": "DM-EQ-02", "title": "设备联网与数据采集现状", "file": "data/archives/demao/设备联网与采集.md", "tag": "equipment" },
+        { "id": "DM-EQ-03", "title": "维护保养与停机分析", "file": "data/archives/demao/维护与停机.md", "tag": "equipment" }
+      ]
+    },
+    {
+      "name": "生产",
+      "docs": [
+        { "id": "DM-PR-01", "title": "生产组织与排产方式", "file": "data/archives/demao/生产组织与排产.md", "tag": "production" },
+        { "id": "DM-PR-02", "title": "工单流转与报工", "file": "data/archives/demao/工单与报工.md", "tag": "production" }
+      ]
+    },
+    {
+      "name": "质量",
+      "docs": [
+        { "id": "DM-QA-01", "title": "质量检验与追溯", "file": "data/archives/demao/质量检验与追溯.md", "tag": "quality" },
+        { "id": "DM-QA-02", "title": "客户投诉与不合格品处置", "file": "data/archives/demao/客诉与不合格品.md", "tag": "quality" }
+      ]
+    },
+    {
+      "name": "能源",
+      "docs": [
+        { "id": "DM-EN-01", "title": "能耗与计量", "file": "data/archives/demao/能耗与计量.md", "tag": "energy" }
+      ]
+    },
+    {
+      "name": "信息化与投入",
+      "docs": [
+        { "id": "DM-IT-01", "title": "信息系统与数据管理", "file": "data/archives/demao/信息系统与数据.md", "tag": "system" },
+        { "id": "DM-IT-02", "title": "数字化投入与项目", "file": "data/archives/demao/数字化投入与项目.md", "tag": "budget" }
+      ]
+    },
+    {
+      "name": "组织",
+      "docs": [
+        { "id": "DM-OR-01", "title": "组织、人员与培训", "file": "data/archives/demao/组织与人员.md", "tag": "organization" }
+      ]
+    }
+  ]
+}

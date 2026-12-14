@@ -1,0 +1,357 @@
+/* 手机版展示页（可操作版） */
+
+body.page-mobile { background: #071a2b; }
+
+/* 本页没有首屏大图，顶栏改为实底，避免出现浅色条 */
+.page-mobile .topbar {
+  background: rgba(7, 26, 43, .94);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  backdrop-filter: blur(10px);
+}
+.page-mobile .topbar a,
+.page-mobile .topnav a { color: #e8eef4; }
+.page-mobile .topnav a.is-current { color: #eda85a; }
+.page-mobile .brand-name { color: #f4f1ea; }
+.page-mobile .brand-sub { color: #8fa6b8; }
+
+/* ---------- 首屏：左说明 + 右可操作手机 ---------- */
+.mobile-hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 104px 48px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 410px;
+  gap: 56px;
+  align-items: start;
+}
+
+.mobile-hero h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.2;
+  color: #f4f1ea;
+}
+
+.mobile-hero h1 em { font-style: normal; color: #eda85a; }
+
+.mobile-hero p {
+  max-width: 40em;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #b6b3ab;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.mobile-hero-list {
+  margin: 22px 0 0;
+  padding-left: 18px;
+  color: #9aa8b6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.mobile-kicker {
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: #eda85a;
+  text-transform: uppercase;
+}
+
+/* 自测入口：二维码 + 链接 */
+.mobile-open {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 178, 199, .18);
+  background: rgba(10, 27, 42, .6);
+  max-width: 34em;
+}
+
+.mobile-open img {
+  width: 104px;
+  height: 104px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+.mobile-open p {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #9aa8b6;
+  text-align: left;
+}
+
+.mobile-open strong { color: #f4f1ea; font-size: 14.5px; font-weight: 500; }
+
+.mobile-open code {
+  color: #eda85a;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 标签切换 */
+.mobile-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mobile-tabs button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(12, 30, 46, .7);
+  color: #c9d6e2;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.mobile-tabs button:hover { border-color: rgba(237, 168, 90, .6); color: #f4f1ea; }
+
+.mobile-tabs button.is-active {
+  background: #eda85a;
+  border-color: #eda85a;
+  color: #12283c;
+  font-weight: 500;
+}
+
+/* 手机外框与内部 iframe */
+.phone {
+  position: relative;
+  width: 300px;
+  padding: 8px;
+  border-radius: 34px;
+  background: linear-gradient(160deg, #1b2734, #0c1620);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .8);
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .6);
+  z-index: 3;
+}
+
+.phone-viewport {
+  width: 284px;
+  height: 615px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #071a2b;
+}
+
+.phone-viewport iframe {
+  width: 390px;
+  height: 844px;
+  border: 0;
+  transform: scale(0.7282);
+  transform-origin: top left;
+  background: #071a2b;
+}
+
+.mobile-demo-hint {
+  margin: 14px 0 0;
+  max-width: 380px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8fa6b8;
+}
+
+.mobile-demo-hint a { color: #eda85a; text-decoration: none; border-bottom: 1px solid rgba(237, 168, 90, .5); }
+
+/* ---------- 改造要点 ---------- */
+.mobile-features {
+  max-width: 1180px;
+  margin: 8px auto 0;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mobile-features article {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 178, 199, .18);
+  background: linear-gradient(160deg, rgba(15, 38, 57, .9), rgba(10, 27, 42, .86));
+}
+
+.mobile-features strong {
+  display: block;
+  color: #f4f1ea;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mobile-features span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #9aa8b6;
+}
+
+/* ---------- 五屏说明（纯文字） ---------- */
+.mobile-screens {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 48px 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 40px;
+}
+
+.mobile-screen {
+  padding: 26px 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.mobile-screen-copy h2 {
+  margin: 8px 0 10px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #f4f1ea;
+}
+
+.mobile-screen-copy .screen-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 168, 90, .4);
+  color: #eda85a;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+}
+
+.mobile-screen-copy p {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #b6b3ab;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.mobile-screen-copy .screen-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid rgba(237, 168, 90, .45);
+  border-radius: 999px;
+  color: #eda85a;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.mobile-screen-copy .screen-link:hover {
+  background: rgba(237, 168, 90, .12);
+  border-color: #eda85a;
+}
+
+/* ---------- 导览表 ---------- */
+.mobile-guide {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 48px 80px;
+}
+
+.mobile-guide h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #f4f1ea;
+}
+
+.mobile-guide > p {
+  margin: 0 0 22px;
+  color: #9aa8b6;
+  font-size: 15px;
+}
+
+.mobile-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.mobile-guide th {
+  text-align: left;
+  padding: 12px 14px;
+  color: #8fa6b8;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: .08em;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.mobile-guide td {
+  padding: 14px;
+  color: #b6b3ab;
+  line-height: 1.8;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  vertical-align: top;
+}
+
+.mobile-guide td:first-child { color: #f4f1ea; white-space: nowrap; }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 899px) {
+  .mobile-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 96px 20px 24px;
+  }
+  .mobile-hero h1 { font-size: 30px; line-height: 1.35; margin: 10px 0 14px; }
+  .mobile-kicker { font-size: 11px; }
+  .mobile-hero p { font-size: 16px; line-height: 1.9; }
+  .mobile-hero-list { font-size: 14.5px; }
+
+  .mobile-demo { width: 100%; }
+  .mobile-tabs { gap: 6px; }
+  .mobile-tabs button { padding: 7px 12px; font-size: 12.5px; }
+
+  .phone { width: min(320px, 86vw); margin: 0 auto; }
+  .phone-viewport {
+    width: min(304px, calc(86vw - 16px));
+    height: calc(min(304px, 86vw - 16px) * 2.164);
+  }
+  .phone-viewport iframe {
+    transform: scale(calc(min(304px, 86vw - 16px) / 390));
+  }
+  .mobile-demo-hint { max-width: none; text-align: center; }
+
+  .mobile-features { padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mobile-features article { padding: 16px; }
+  .mobile-features strong { font-size: 15px; }
+  .mobile-features span { font-size: 13.5px; line-height: 1.7; }
+
+  .mobile-screens { grid-template-columns: 1fr; gap: 0; padding: 24px 20px 8px; }
+  .mobile-screen { padding: 22px 0; }
+  .mobile-screen-copy h2 { font-size: 20px; }
+
+  .mobile-guide { padding: 16px 20px 56px; }
+  .mobile-guide table,
+  .mobile-guide tbody,
+  .mobile-guide tr,
+  .mobile-guide td { display: block; width: 100%; }
+  .mobile-guide thead { display: none; }
+  .mobile-guide tr { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .mobile-guide td { border: 0; padding: 2px 0; font-size: 14.5px; }
+  .mobile-guide td:first-child { font-size: 13px; color: #eda85a; }
+}

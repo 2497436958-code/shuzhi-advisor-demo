@@ -1,0 +1,106 @@
+/* report-polish.css —— 诊断报告：对齐「政策坐标」的排版语言
+   要点：正文 16px 起、表格 15px、标题用衬线、金色只做索引与分隔线，不做装饰。 */
+
+body.page-report { font-size: 17px; }
+
+/* ---------- 顶栏与工具条 ---------- */
+body.page-report .report-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.4vw, 32px);
+  letter-spacing: .01em;
+}
+body.page-report .report-back { font-size: 14.5px; }
+body.page-report .form-status { font-size: 14px; }
+body.page-report .fixture-bar .label { font-size: 14.5px; }
+body.page-report .fixture-bar select { font-size: 15px; }
+body.page-report .btn { font-size: 14.5px; padding: 9px 16px; }
+
+/* ---------- 结果头 ---------- */
+body.page-report .gauge-label { font-size: 14px; letter-spacing: .08em; color: var(--ink-3); }
+body.page-report .gauge-num { font-size: clamp(48px, 5vw, 68px); }
+body.page-report .gauge-max { font-size: 15px; }
+body.page-report .level-name { font-size: clamp(28px, 2.8vw, 36px); }
+body.page-report .level-chip { font-size: 14px; padding: 4px 10px; }
+body.page-report .gap-line { font-size: 15.5px; line-height: 1.8; }
+body.page-report .rail-labels span { font-size: 12.5px; }
+
+body.page-report .judge-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body.page-report .judge-strip > * { font-size: 14.5px; }
+body.page-report .judge-strip b,
+body.page-report .judge-strip strong { font-size: 15.5px; }
+
+/* ---------- 目录 ---------- */
+body.page-report .toc a {
+  font-size: 15.5px; line-height: 2.1; padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+body.page-report .toc a .n { color: var(--brass); font-size: 13px; letter-spacing: .1em; }
+body.page-report .toc .toc-label { font-size: 12.5px; letter-spacing: .16em; }
+
+/* ---------- 章节标题：与政策页一致的衬线 + 金色索引 ---------- */
+body.page-report .out-head { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+body.page-report .out-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 27px);
+  letter-spacing: .01em;
+}
+body.page-report .out-head .n {
+  color: var(--brass); font-size: 13.5px; letter-spacing: .12em;
+}
+body.page-report .out-head .sub { font-size: 13.5px; color: var(--ink-3); }
+body.page-report .out-section { padding-block: 8px 14px; }
+
+/* ---------- 正文 ---------- */
+body.page-report .section > p,
+body.page-report .section p,
+body.page-report #out-diagnosis p,
+body.page-report #out-pathway p,
+body.page-report #out-ranking p,
+body.page-report #out-policy p,
+body.page-report .ai-visibility-intro { font-size: 16px; line-height: 1.95; }
+
+/* ---------- 诊断卡片 ---------- */
+body.page-report .ai-card {
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, .015);
+}
+body.page-report .ai-card__head { gap: 14px; margin-bottom: 12px; }
+body.page-report .ai-card__kind {
+  font-size: 14px; letter-spacing: .04em; color: var(--brass);
+}
+body.page-report .ai-card__strength { font-size: 13px; color: var(--ink-3); }
+body.page-report .ai-card__conclusion {
+  font-family: var(--font-display);
+  font-size: 19.5px; line-height: 1.65; margin: 6px 0 12px;
+}
+body.page-report .ai-card__quote {
+  font-size: 15.5px; line-height: 1.9; padding-left: 14px;
+  border-left: 2px solid var(--brass-line); color: var(--ink-2);
+}
+body.page-report .ai-card__reasons li { font-size: 15.5px; line-height: 1.95; margin-bottom: 10px; }
+body.page-report .ai-card__reasons .idx { color: var(--brass); font-size: 14px; }
+body.page-report .ai-card__reasons b { font-weight: 600; color: var(--ink); }
+
+/* ---------- 表格 ---------- */
+body.page-report table { font-size: 15px; width: 100%; border-collapse: collapse; margin: 14px 0 20px; }
+body.page-report table th,
+body.page-report table td { font-size: 15px; line-height: 1.75; padding: 10px 12px; }
+body.page-report table th { font-size: 14.5px; letter-spacing: .02em; }
+body.page-report table tbody tr:nth-child(even) td { background: rgba(127, 179, 232, .05); }
+
+/* ---------- 折叠块 ---------- */
+body.page-report .assumptions summary { font-size: 15px; padding: 12px 0; }
+body.page-report .assumptions dt { font-size: 14.5px; }
+body.page-report .assumptions dd { font-size: 15px; line-height: 1.85; }
+
+body.page-report footer p { font-size: 14.5px; line-height: 1.9; }
+
+@media (max-width: 720px) {
+  body.page-report { font-size: 16px; }
+  body.page-report .ai-card { padding: 16px; }
+  body.page-report .ai-card__conclusion { font-size: 18px; }
+  body.page-report table th,
+  body.page-report table td { font-size: 14px; padding: 8px 9px; }
+}

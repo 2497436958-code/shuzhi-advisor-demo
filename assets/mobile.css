@@ -1,0 +1,263 @@
+﻿/* 移动端界面层：单列布局、字号下限、抽屉导航
+   只在 ≤899px 生效，桌面端视觉不变。 */
+
+@media (max-width: 899px) {
+
+  :root {
+    --m-pad: 20px;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body { overflow-x: hidden; }
+
+  /* ---------- 顶栏与抽屉导航 ---------- */
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .topbar-inner {
+    padding: 10px var(--m-pad);
+    gap: 12px;
+  }
+
+  /* 721–899px 原本导航与抽屉按钮同时出现：统一交给抽屉，避免顶栏挤成两行 */
+  .topnav { display: none; }
+
+  .brand-name { font-size: 17px; line-height: 1.2; }
+  .brand-sub { font-size: 12px; line-height: 1.35; }
+  .brand-mark { width: 34px; height: 34px; }
+
+  .nav-toggle {
+    margin-left: auto;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 12px;
+    background: rgba(10, 30, 49, .6);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: #f4f1ea;
+    transition: transform .25s ease, opacity .2s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .m-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(4, 12, 20, .62);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+
+  .m-drawer.is-open { opacity: 1; visibility: visible; }
+
+  .m-drawer__panel {
+    width: min(86vw, 360px);
+    height: 100%;
+    padding: calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 24px);
+    background: #0a1f31;
+    border-left: 1px solid rgba(255, 255, 255, .1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transform: translateX(100%);
+    transition: transform .28s cubic-bezier(.2, .7, .2, 1);
+    overflow-y: auto;
+  }
+
+  .m-drawer.is-open .m-drawer__panel { transform: translateX(0); }
+
+  .m-drawer__title {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: .16em;
+    color: #8fa6b8;
+    text-transform: uppercase;
+  }
+
+  .m-drawer__links { display: flex; flex-direction: column; }
+
+  .m-drawer__links a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 4px;
+    font-size: 19px;
+    color: #eef3f7;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+
+  .m-drawer__links a[aria-current="page"] { color: #eda85a; }
+
+  .m-drawer__close {
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 12px;
+    background: transparent;
+    color: #eef3f7;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  body.m-nav-open { overflow: hidden; }
+
+  /* ---------- 正文可读性下限 ---------- */
+  p, li, .bubble__p, .panel__foot, .policy-note, .signal-type, .signal-disclaimer {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .footer p, .footer-meta, .policy-card em, .highlight-facts span, .subpage-lede {
+    font-size: 14.5px;
+  }
+
+  h2, .subpage-title { font-size: 30px; line-height: 1.28; }
+  h3 { font-size: 21px; }
+
+  /* ---------- 首页 ---------- */
+  main { padding-left: 0; padding-right: 0; }
+
+  .hero { min-height: 0; padding: 72px 0 48px; }
+  .hero-copy { padding: 0 var(--m-pad); justify-content: flex-start; }
+  .hero .eyebrow { flex-wrap: wrap; row-gap: 4px; }
+  .hero .eyebrow-year { white-space: nowrap; }
+  .hero h1 { font-size: clamp(40px, 12vw, 58px); line-height: 1.16; }
+  .hero .lede { font-size: 17px; line-height: 1.85; max-width: none; margin-top: 20px; }
+  .hero .hero-actions { flex-direction: column; gap: 12px; margin-top: 26px; }
+  .hero .hero-actions .btn { width: 100%; min-height: 52px; font-size: 18px; }
+  .hero-facts { gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .hero-fact { padding-right: 14px; }
+  .hero-fact strong { font-size: 26px; }
+  .hero-fact strong em { font-size: 12px; }
+  .hero-fact span { font-size: 13px; }
+  .hero-scroll { display: none; }
+
+  .marquee-track > span { font-size: 14px; }
+  .marquee-track b { font-size: 15px; }
+
+  .method { padding: 56px var(--m-pad); }
+  .method article { width: 100%; margin: 0 0 14px; }
+  .method .handoff-line { display: none; }
+  .story-intro p { font-size: 17px; line-height: 1.9; }
+
+  .signal-inner {
+    display: block;
+    min-height: 0;
+    padding: 44px var(--m-pad) 56px;
+  }
+  .signal-copy { max-width: none; }
+  .signal-copy h2 { font-size: 30px; }
+  .signal-visual { margin-top: 28px; }
+  .signal-orbit { width: 100%; max-width: 340px; margin: 0 auto; }
+  .signal-preview-zoom { aspect-ratio: 16 / 10; }
+  .signal-active-body { padding: 16px 0; }
+
+  .start { padding: 56px var(--m-pad); }
+  .start-inner { display: block; }
+  .start-actions { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .start .start-actions .btn { width: 100%; min-height: 52px; font-size: 18px; }
+  .start-meta { gap: 10px 18px; }
+
+  /* ---------- 工具亮点 ---------- */
+  .subpage-bar { padding: 0 var(--m-pad); margin-bottom: 20px; }
+  .scroll-lede #scroll-chapter { font-size: 19px; }
+  .highlight-gallery { height: auto; }
+  .highlight-stage { position: static; height: auto; }
+  .highlight-frame {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 36px;
+    padding: 0 var(--m-pad);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .highlight-visual { border-radius: 14px; overflow: hidden; }
+  .highlight-copy { margin-top: 18px; }
+  .highlight-copy h3 { font-size: 22px; line-height: 1.45; }
+  .highlight-facts { gap: 18px; margin-top: 14px; flex-wrap: wrap; }
+  .highlight-dots, .highlight-progress { display: none; }
+
+  .ai-construction { padding: 56px var(--m-pad) 64px; }
+  .ai-construction-head h2 { font-size: 28px; }
+  .ai-construction-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+
+  /* ---------- 政策坐标 ---------- */
+  .policy-shell { padding: 0 var(--m-pad) 64px; }
+  .policy-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+  .policy-card { padding: 18px; }
+  .policy-card strong { font-size: 30px; }
+
+  .policy-table,
+  .policy-table tbody,
+  .policy-table tr,
+  .policy-table td { display: block; width: 100%; }
+  .policy-table thead { display: none; }
+  .policy-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .policy-table td { padding: 2px 0; border: 0; font-size: 15.5px; }
+  .policy-table td.policy-id { color: #8fa6b8; font-size: 12.5px; margin-bottom: 4px; }
+
+  /* ---------- 报告页 ---------- */
+  .report-bar, .subpage-bar { margin-bottom: 18px; }
+  .report-title { font-size: 28px; }
+  .report-bar .fixture-bar { width: 100%; }
+  .report-bar .fixture-bar select { width: 100%; min-height: 44px; }
+  .report-form, .report-grid { display: block; }
+  .report-form label, .report-form input, .report-form select { font-size: 16px; }
+  .report-form input, .report-form select { min-height: 46px; }
+  .report-actions .btn { width: 100%; min-height: 50px; font-size: 17px; }
+
+  /* ---------- 问答页 ---------- */
+  .ask-grid { display: block; }
+  .ask-chat, .ask-side { width: 100%; }
+  .ask-composer { position: sticky; bottom: env(safe-area-inset-bottom); }
+  .ask-composer input { font-size: 16px; min-height: 46px; }
+  .ask-send { min-height: 46px; min-width: 72px; font-size: 16px; }
+  .gate__card { width: calc(100vw - 32px); padding: 22px; }
+  .gate__field input { min-height: 46px; font-size: 16px; }
+
+  /* ---------- 页脚 ---------- */
+  .footer { padding: 32px var(--m-pad) calc(32px + env(safe-area-inset-bottom)); }
+  .footer p { font-size: 14.5px; line-height: 1.9; }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 36px; }
+  .hero-fact strong { font-size: 22px; }
+  .hero-fact span { font-size: 12px; }
+}
+
+/* 从窄屏拉宽到桌面时，抽屉按钮与抽屉不再显示（脚本只在加载时构建一次） */
+@media (min-width: 900px) {
+  .nav-toggle,
+  .m-drawer { display: none; }
+}

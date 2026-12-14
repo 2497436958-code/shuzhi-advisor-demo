@@ -33,6 +33,7 @@
     cases: "data/agent/cases.json",
     public_cases: "data/agent/public_cases.json",
     papers: "data/agent/papers.json",
+    curated: "data/agent/curated.json",
   };
 
   function isCJK(ch) {

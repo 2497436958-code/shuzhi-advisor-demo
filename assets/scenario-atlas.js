@@ -8,15 +8,13 @@
   const outputId = document.getElementById("signal-id");
   const outputName = document.getElementById("signal-name");
   const outputType = document.getElementById("signal-type");
-  const toggle = document.getElementById("signal-toggle");
-  const toggleText = document.getElementById("signal-toggle-text");
   const previewZoom = document.getElementById("signal-preview-zoom");
   const previewCounter = document.getElementById("signal-preview-counter");
   const previewLayers = [document.getElementById("signal-preview-a"), document.getElementById("signal-preview-b")];
   const lightbox = document.getElementById("signal-lightbox");
   const lightboxImage = document.getElementById("signal-lightbox-image");
   const lightboxTitle = document.getElementById("signal-lightbox-title");
-  if (!orbit || !host || !toggle) return;
+  if (!orbit || !host) return;
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // 扫描臂转一圈 = 16 个节点各停留一次。切换间隔与 transition 时长同源，
@@ -118,11 +116,10 @@
       node.classList.toggle("active", active);
       node.setAttribute("aria-pressed", String(active));
     });
-    const running = !paused && !initiatedByUser && !motion.matches && !document.hidden;
+    const running = !paused && !motion.matches && !document.hidden;
     syncSweep(running ? current + 1 : current);
     if (initiatedByUser) {
       paused = true;
-      updateToggle();
       stopCycle();
     }
   }
@@ -152,23 +149,10 @@
       cycle();
     }, CYCLE_MS);
   }
-  function updateToggle() {
-    toggle.setAttribute("aria-pressed", String(paused));
-    toggleText.textContent = paused ? "继续自动扫描" : "暂停自动扫描";
-    orbit.classList.toggle("paused", paused);
-    const icon = toggle.querySelector(".signal-toggle-icon");
-    if (icon) icon.textContent = paused ? "▶" : "Ⅱ";
-  }
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    updateToggle();
-    cycle();
-  });
 
   previewZoom?.addEventListener("click", () => {
     if (!scenarios.length || !lightbox || !lightboxImage) return;
     paused = true;
-    updateToggle();
     stopCycle();
     const scene = scenarios[current];
     lightboxImage.src = imagePath(scene.id);
@@ -190,7 +174,7 @@
   document.addEventListener("visibilitychange", cycle);
   motion.addEventListener?.("change", () => {
     if (motion.matches) paused = true;
-    updateToggle(); cycle();
+    cycle();
   });
 
   async function boot() {
@@ -218,7 +202,7 @@
       const preloadAll = () => scenarios.forEach(scenario => preload(scenario.id));
       if ("requestIdleCallback" in window) requestIdleCallback(preloadAll,{timeout:3000});
       else setTimeout(preloadAll,700);
-      if (motion.matches) { paused = true; updateToggle(); }
+      if (motion.matches) { paused = true; }
       new ResizeObserver(reposition).observe(orbit);
       new IntersectionObserver(entries => {
         isVisible = entries[0]?.isIntersecting ?? false;
@@ -228,8 +212,6 @@
       outputId.textContent = "—";
       outputName.textContent = "场景目录暂不可用";
       outputType.textContent = "请使用下方正式评测入口";
-      toggle.disabled = true;
-      toggleText.textContent = "不可用";
     }
   }
   boot();

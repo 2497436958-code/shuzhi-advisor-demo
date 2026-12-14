@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业档案 · 数改指导智能体</title>
+<meta name="description" content="模拟企业档案库：左侧档案目录、右侧信纸正文，可选中任意一段直接问智能体。">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261110">
+<link rel="stylesheet" href="assets/redesign.css?v=20261110">
+<link rel="stylesheet" href="assets/motion-hero.css?v=20261110">
+<link rel="stylesheet" href="assets/spectacle.css?v=20261110">
+<link rel="stylesheet" href="assets/cinematic-scene.css?v=20261110">
+<link rel="stylesheet" href="assets/typography.css?v=20261110">
+<link rel="stylesheet" href="assets/continuity.css?v=20261110">
+<link rel="stylesheet" href="assets/chapter-film.css?v=20261110">
+<link rel="stylesheet" href="assets/scenario-gallery.css?v=20261110">
+<link rel="stylesheet" href="assets/hero-editorial.css?v=20261110">
+<link rel="stylesheet" href="assets/subpage.css?v=20261110">
+<link rel="stylesheet" href="assets/policy-reader.css?v=20261110e">
+<link rel="stylesheet" href="assets/archive-reader.css?v=20261110">
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
+</head>
+<body class="page-highlights reader-body archive-body">
+<a class="skip-link" href="#reader-doc">跳到正文</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
+      <span class="brand-text">
+        <span class="brand-name">数改指导智能体</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="index.html#method">评测方法</a>
+      <a href="index.html#scenario-atlas">应用场景</a>
+      <a href="highlights.html">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
+      <a href="report.html">示例报告</a>
+      <a href="ask.html" class="is-current" aria-current="page">智能问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subpage-bar reader-bar" aria-label="页面标题">
+    <div class="subpage-bar-head">
+      <a class="subpage-back" href="ask.html"><span aria-hidden="true">←</span> 返回智能问答</a>
+      <h1 class="subpage-title">企业档案</h1>
+    </div>
+    <p class="subpage-lead" id="archive-lead">模拟企业档案库，供诊断与问答引用。</p>
+  </section>
+
+  <div class="reader">
+    <aside class="reader-toc" aria-label="档案目录">
+      <p class="reader-toc__head">档案目录 <span id="toc-count">— 份</span></p>
+      <nav id="toc" class="reader-tree"></nav>
+    </aside>
+
+    <section class="reader-main" aria-label="档案正文">
+      <div class="reader-toolbar">
+        <div class="reader-toolbar__title">
+          <span id="doc-id" class="reader-doc-id">—</span>
+          <span id="doc-meta" class="reader-doc-meta"></span>
+        </div>
+        <div class="reader-toolbar__actions">
+          <span class="reader-ask-note">可点击政策 Agent 选中正文中的内容进行提问</span>
+          <a id="doc-download" class="reader-btn" href="#" download>下载本文</a>
+          <a class="reader-btn" href="import.html">导入企业资料</a>
+          <a class="reader-btn" href="ask.html">去智能问答</a>
+        </div>
+      </div>
+      <div class="reader-paper-wrap">
+        <article id="reader-doc" class="reader-paper" tabindex="0"></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<button id="sel-chip" class="sel-chip" type="button" hidden>就这段问档案 Agent</button>
+
+<!-- 档案 Agent -->
+<section id="mini-agent" class="mini-agent" aria-label="档案 Agent" hidden>
+  <header class="mini-agent__head">
+    <span class="mini-agent__dot" aria-hidden="true"></span>
+    <strong>档案 Agent</strong>
+    <span class="mini-agent__scope">本企业档案 + 政策库</span>
+    <button id="mini-close" class="mini-agent__close" type="button" aria-label="收起">×</button>
+  </header>
+  <div id="mini-quote" class="mini-agent__quote" hidden></div>
+  <div id="mini-log" class="mini-agent__log">
+    <p class="mini-agent__welcome">选中正文里的一段可以直接问，也可以直接问：这家企业最该先改哪一块？</p>
+  </div>
+  <div class="mini-agent__chips">
+    <button type="button" data-q="这家企业最该先改哪一块？为什么？">先改哪一块</button>
+    <button type="button" data-q="有哪些政策依据支持这个判断？">政策依据</button>
+    <button type="button" data-q="这份档案里有哪些数据能支撑投入产出判断？">投入产出</button>
+  </div>
+  <form id="mini-form" class="mini-agent__form" autocomplete="off">
+    <label class="sr-only" for="mini-input">向档案 Agent 提问</label>
+    <input id="mini-input" type="text" placeholder="选中原文后可直接问这段说明什么…">
+    <button type="submit">提问</button>
+  </form>
+</section>
+<button id="mini-fab" class="mini-fab" type="button" aria-label="打开档案 Agent">档案 Agent</button>
+
+<script src="assets/agent/kb.js?v=20261110b"></script>
+<script src="assets/archive-reader.js?v=20261110"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
+</body>
+</html>

@@ -1,41 +1,50 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>诊断报告 · 数改指导智能体</title>
-<meta name="description" content="按工信厅企业〔2024〕56 号《中小企业数字化水平评测指标（2024 年版）》生成的诊断报告：等级结论、未达标场景、改造顺序、投入产出区间与政策依据。">
+<meta name="description" content="按官方评测指标生成的诊断报告：等级判定、场景短板、改造顺序、投入产出与政策依据，逐条可回查。">
 <meta name="theme-color" content="#071a2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1916'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23fbfaf7' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261108">
-<link rel="stylesheet" href="assets/redesign.css?v=20261108">
-<link rel="stylesheet" href="assets/motion-hero.css?v=20261108">
-<link rel="stylesheet" href="assets/spectacle.css?v=20261108">
-<link rel="stylesheet" href="assets/cinematic-scene.css?v=20261108">
-<link rel="stylesheet" href="assets/typography.css?v=20261108">
-<link rel="stylesheet" href="assets/continuity.css?v=20261108">
-<link rel="stylesheet" href="assets/chapter-film.css?v=20261108">
-<link rel="stylesheet" href="assets/scenario-gallery.css?v=20261108">
-<link rel="stylesheet" href="assets/hero-editorial.css?v=20261108">
-<link rel="stylesheet" href="assets/subpage.css?v=20261108">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261110">
+<link rel="stylesheet" href="assets/redesign.css?v=20261110">
+<link rel="stylesheet" href="assets/motion-hero.css?v=20261110">
+<link rel="stylesheet" href="assets/spectacle.css?v=20261110">
+<link rel="stylesheet" href="assets/cinematic-scene.css?v=20261110">
+<link rel="stylesheet" href="assets/typography.css?v=20261110">
+<link rel="stylesheet" href="assets/continuity.css?v=20261110">
+<link rel="stylesheet" href="assets/chapter-film.css?v=20261110">
+<link rel="stylesheet" href="assets/scenario-gallery.css?v=20261110">
+<link rel="stylesheet" href="assets/hero-editorial.css?v=20261110">
+<link rel="stylesheet" href="assets/subpage.css?v=20261110">
 <link rel="stylesheet" href="assets/ai-card.css?v=20261108">
+<link rel="stylesheet" href="assets/environment.css?v=20261110">
+<script src="assets/environment.js?v=20261110"></script>
+<link rel="stylesheet" href="assets/policy-reader.css?v=20261110e">
+<link rel="stylesheet" href="assets/report-polish.css?v=20261110">
+<link rel="stylesheet" href="assets/report-reader.css?v=20261110f">
+<link rel="stylesheet" href="assets/mobile.css?v=20261115b">
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
 </head>
-<body class="page-report">
-<a class="skip-link" href="#main">跳到主要内容</a>
+<body class="page-report reader-body report-body">
+<a class="skip-link" href="#report-paper">跳到报告正文</a>
 
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
-      <span class="brand-mark" aria-hidden="true">数</span>
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
       <span class="brand-text">
         <span class="brand-name">数改指导智能体</span>
-        <span class="brand-sub">工信厅企业〔2024〕56 号</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
       </span>
     </a>
     <nav class="topnav" aria-label="页面导航">
       <a href="index.html#method">评测方法</a>
       <a href="index.html#scenario-atlas">应用场景</a>
       <a href="highlights.html">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
       <a href="report.html" class="is-current" aria-current="page">示例报告</a>
       <a href="ask.html">智能问答</a>
     </nav>
@@ -44,24 +53,24 @@
 
 <main id="main">
 
+  <!-- ============ 模块一：数据入口 ============ -->
   <section class="report-bar" aria-label="报告工具条">
     <div class="report-bar-head">
-      <a class="report-back" href="index.html">
-        <span aria-hidden="true">←</span> 返回首页
-      </a>
-      <h1 class="report-title">诊断报告 <small>DIAGNOSIS REPORT</small></h1>
+      <a class="report-back" href="index.html"><span aria-hidden="true">←</span> 返回首页</a>
+      <h1 class="report-title">诊断报告</h1>
     </div>
     <div class="fixture-bar">
       <span class="label">示例企业</span>
       <select id="fixture-select" aria-label="选择示例企业"></select>
       <button type="button" class="btn" id="btn-load-fixture">载入并评测</button>
-      <span class="label" style="margin-left:auto">合成样本，非真实企业数据</span>
+      <button type="button" class="btn btn-ghost" id="btn-open-form">填写企业情况</button>
+      <span class="label" style="margin-left:auto">示例企业 · 模拟档案</span>
     </div>
     <span class="form-status" id="form-status" role="status"></span>
   </section>
 
-  <!-- ============================================================ 表单 -->
-  <section class="section" id="panel-input" hidden>
+  <!-- ============ 模块一（展开）：企业填报 ============ -->
+  <section class="section report-form-module" id="panel-input" hidden>
     <div class="section-head">
       <h2>填写企业情况</h2>
       <p>先填经营基线，再按实际情况选择官方指标与场景等级。经营基线可以留空，不影响等级判定。</p>
@@ -108,143 +117,187 @@
       </fieldset>
 
       <fieldset class="group-block">
-        <legend>采集项 1—15 <span class="hint-inline">官方评测表，逐字转写</span></legend>
+        <legend>采集项 1 到 15 <span class="hint-inline">官方评测表，逐字转写</span></legend>
         <div id="indicator-groups"></div>
       </fieldset>
 
       <fieldset class="group-block">
-        <legend>应用场景 1—4 级 <span class="hint-inline">官方等级判定表，逐字转写</span></legend>
+        <legend>应用场景 1 到 4 级 <span class="hint-inline">官方等级判定表，逐字转写</span></legend>
         <div id="scenario-groups"></div>
       </fieldset>
 
       <div class="form-foot">
-        <button type="submit" class="btn btn-primary" id="btn-evaluate">
-          生成诊断与改造路径
-          <span class="arrow" aria-hidden="true">→</span>
-        </button>
+        <button type="submit" class="btn btn-primary" id="btn-evaluate">生成诊断与改造路径</button>
         <button type="button" class="btn btn-ghost" id="btn-reset">清空重填</button>
       </div>
     </form>
   </section>
 
-  <!-- ============================================================ 结果头 -->
-  <div class="result-head" id="result-head" hidden>
-    <div class="gauge">
-      <div>
-        <div class="gauge-label">评测得分</div>
-        <div class="gauge-score">
-          <span class="gauge-num" id="score-value">0</span>
-          <span class="gauge-max">/ 100</span>
+  <!-- ============ 模块二：报告正文（阅读器） ============ -->
+  <div class="reader report-reader" id="report-reader">
+    <aside class="reader-toc report-toc" aria-label="报告目录">
+      <p class="reader-toc__head">报告目录 <span id="toc-count">待生成</span></p>
+      <nav id="report-toc" class="reader-tree">
+        <p class="reader-empty">载入示例企业后，这里会按「概览 / 诊断 / 路径 / 投入产出 / 政策」展开到每一条结论。</p>
+      </nav>
+    </aside>
+
+    <section class="reader-main" aria-label="报告正文">
+      <div class="reader-toolbar">
+        <div class="reader-toolbar__title">
+          <span id="doc-id" class="reader-doc-id">诊断报告</span>
+          <span id="doc-meta" class="reader-doc-meta">待载入</span>
+        </div>
+        <div class="reader-toolbar__actions">
+          <span class="reader-ask-note">点段落看解释 · 右下角报告 Agent 可追问</span>
+          <a id="doc-download" class="reader-btn" href="#" hidden>下载本文</a>
         </div>
       </div>
-      <div class="gauge-right">
-        <div class="gauge-label">水平等级</div>
-        <div class="level-title">
-          <span class="level-name" id="level-value">—</span>
-          <span class="level-chip" id="level-chip">—</span>
-        </div>
-        <div class="scale" aria-hidden="true">
-          <div class="rail">
-            <div class="rail-fill" id="gauge-fill"></div>
-            <div class="rail-ticks"><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i></div>
-            <div class="rail-knob" id="gauge-knob"></div>
+
+      <div class="reader-paper-wrap">
+        <article id="report-paper" class="reader-paper report-paper" tabindex="0">
+
+          <div class="report-placeholder" id="report-placeholder">
+            <h2>选一家示例企业，或填写自己的情况</h2>
+            <p>报告由四块拼成：等级判定、场景短板、改造顺序、政策依据。每块都能回到具体采集项与官方条款。</p>
           </div>
-          <div class="rail-labels">
-            <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
+
+          <div class="result-head" id="result-head" data-anchor="sec-overview" hidden>
+            <div class="gauge">
+              <div>
+                <div class="gauge-label">评测得分</div>
+                <div class="gauge-score">
+                  <span class="gauge-num" id="score-value">0</span>
+                  <span class="gauge-max">/ 100</span>
+                </div>
+              </div>
+              <div class="gauge-right">
+                <div class="gauge-label">水平等级</div>
+                <div class="level-title">
+                  <span class="level-name" id="level-value">未评测</span>
+                  <span class="level-chip" id="level-chip">待评测</span>
+                </div>
+                <div class="scale" aria-hidden="true">
+                  <div class="rail">
+                    <div class="rail-fill" id="gauge-fill"></div>
+                    <div class="rail-ticks"><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i></div>
+                    <div class="rail-knob" id="gauge-knob"></div>
+                  </div>
+                  <div class="rail-labels">
+                    <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span>
+                  </div>
+                </div>
+                <p class="gap-line" id="gap-line"></p>
+              </div>
+            </div>
+            <div class="judge-strip" id="judge-strip"></div>
           </div>
-        </div>
-        <p class="gap-line" id="gap-line"></p>
+
+          <div class="result-layout" id="result-layout" hidden>
+            <nav class="toc" aria-label="结果目录" hidden>
+              <a href="#sec-diagnosis"><span class="n">一</span>诊断</a>
+              <a href="#sec-pathway"><span class="n">二</span>改造路径</a>
+              <a href="#sec-ranking"><span class="n">三</span>投入产出</a>
+              <a href="#sec-policy"><span class="n">四</span>政策依据</a>
+            </nav>
+
+            <div class="result-body" id="output-panel">
+
+              <section class="out-section" id="sec-diagnosis" aria-labelledby="h-diagnosis">
+                <div class="out-head">
+                  <span class="n">一</span>
+                  <h3 id="h-diagnosis">诊断</h3>
+                  <span class="sub" id="sub-diagnosis"></span>
+                </div>
+                <div id="out-diagnosis"></div>
+              </section>
+
+              <section class="out-section" id="sec-pathway" aria-labelledby="h-pathway">
+                <div class="out-head">
+                  <span class="n">二</span>
+                  <h3 id="h-pathway">改造路径</h3>
+                  <span class="sub" id="sub-pathway"></span>
+                </div>
+                <div id="out-pathway"></div>
+              </section>
+
+              <section class="out-section" id="sec-ranking" aria-labelledby="h-ranking">
+                <div class="out-head">
+                  <span class="n">三</span>
+                  <h3 id="h-ranking">投入产出排序与「不建议做」</h3>
+                  <span class="sub" id="sub-ranking"></span>
+                </div>
+                <div id="out-ranking"></div>
+              </section>
+
+              <section class="out-section" id="sec-policy" aria-labelledby="h-policy">
+                <div class="out-head">
+                  <span class="n">四</span>
+                  <h3 id="h-policy">政策依据</h3>
+                  <span class="sub" id="sub-policy"></span>
+                </div>
+                <div id="out-policy"></div>
+              </section>
+
+              <details class="assumptions" id="sec-assumptions">
+                <summary>口径与假设</summary>
+                <div class="assumptions-body" id="out-assumptions"></div>
+              </details>
+
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
-    <div class="judge-strip" id="judge-strip"></div>
+    </section>
   </div>
-
-  <!-- ============================================================ 结果体 -->
-  <div class="result-layout" id="result-layout" hidden>
-    <nav class="toc" aria-label="结果目录">
-      <span class="toc-label">目录</span>
-      <a href="#sec-diagnosis"><span class="n">一</span>诊断</a>
-      <a href="#sec-ai-technology" hidden><span class="n">AI</span>技术构造</a>
-      <a href="#sec-pathway"><span class="n">二</span>改造路径</a>
-      <a href="#sec-ranking"><span class="n">三</span>投入产出</a>
-      <a href="#sec-policy"><span class="n">四</span>政策依据</a>
-    </nav>
-
-    <div class="result-body" id="output-panel">
-
-      <section class="out-section ai-visibility-section" id="sec-ai-technology" aria-labelledby="h-ai-technology" hidden>
-        <div class="out-head">
-          <span class="n">AI</span>
-          <h3 id="h-ai-technology">AI 技术构造</h3>
-          <span class="sub">只在结果提供时显示</span>
-        </div>
-        <p class="ai-visibility-intro">报告把稳健排序、证据关系和多角色协商结果作为可检查的中间产物展示，不把它们包装成不可复核的“智能结论”。</p>
-        <div id="out-ai-visibility"></div>
-      </section>
-
-      <section class="out-section" id="sec-diagnosis" aria-labelledby="h-diagnosis">
-        <div class="out-head">
-          <span class="n">一</span>
-          <h3 id="h-diagnosis">诊断</h3>
-          <span class="sub" id="sub-diagnosis"></span>
-        </div>
-        <div id="out-diagnosis"></div>
-      </section>
-
-      <section class="out-section" id="sec-pathway" aria-labelledby="h-pathway">
-        <div class="out-head">
-          <span class="n">二</span>
-          <h3 id="h-pathway">改造路径</h3>
-          <span class="sub" id="sub-pathway"></span>
-        </div>
-        <div id="out-pathway"></div>
-      </section>
-
-      <section class="out-section" id="sec-ranking" aria-labelledby="h-ranking">
-        <div class="out-head">
-          <span class="n">三</span>
-          <h3 id="h-ranking">投入产出排序与「不建议做」</h3>
-          <span class="sub" id="sub-ranking"></span>
-        </div>
-        <div id="out-ranking"></div>
-      </section>
-
-      <section class="out-section" id="sec-policy" aria-labelledby="h-policy">
-        <div class="out-head">
-          <span class="n">四</span>
-          <h3 id="h-policy">政策依据</h3>
-          <span class="sub" id="sub-policy"></span>
-        </div>
-        <div id="out-policy"></div>
-      </section>
-
-      <details class="assumptions">
-        <summary>本次结果的口径、假设与生成信息</summary>
-        <div class="assumptions-body" id="out-assumptions"></div>
-      </details>
-
-    </div>
-  </div>
-
 
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <p><strong>判据基准</strong>：工业和信息化部办公厅《中小企业数字化水平评测指标（2024 年版）》（工信厅企业〔2024〕56 号）附件（一）数字化基础、管理及成效评测表、附件（二）数字化经营应用场景等级判定表。</p>
-    <p style="margin-top:10px"><strong>计算与说明</strong>：总分、等级与场景门槛由前端规则计算，并用 6 份预计算样本逐项校验。官方文件没有明确规定的部分，以及工具自行补充的「不建议做」判据，都会在报告中说明来源与适用范围。</p>
-    <div class="footer-meta">
-      <span>演示用途</span>
-      <span>示例企业为合成样本</span>
-      <span id="footer-mode">浏览器端计算</span>
-    </div>
+    <p><strong>参考文件</strong>：<br>
+    工业和信息化部办公厅《中小企业数字化水平评测指标（2024 年版）》（工信厅企业〔2024〕56 号）<br>
+    附件（一）数字化基础、管理及成效评测表<br>
+    附件（二）数字化经营应用场景等级判定表</p>
   </div>
 </footer>
 
+<!-- 段落批注浮层 -->
+<div id="report-tip" class="report-tip" hidden></div>
+
+<!-- 报告 Agent -->
+<section id="report-agent" class="mini-agent report-agent" aria-label="报告 Agent" hidden>
+  <header class="mini-agent__head">
+    <span class="mini-agent__dot" aria-hidden="true"></span>
+    <strong>报告 Agent</strong>
+    <span class="mini-agent__scope">只解释本页报告</span>
+    <button id="report-agent-close" class="mini-agent__close" type="button" aria-label="收起">×</button>
+  </header>
+  <div id="report-quote" class="mini-agent__quote" hidden></div>
+  <div id="report-log" class="mini-agent__log">
+    <p class="mini-agent__welcome">问我这一页为什么这么写：这条结论卡在哪条判据、为什么排在这个顺序、数字怎么来的。</p>
+  </div>
+  <div class="mini-agent__chips">
+    <button type="button" data-q="这条结论卡在哪条判据上？">结论依据</button>
+    <button type="button" data-q="为什么这样排序，先做第一步的理由是什么？">排序理由</button>
+    <button type="button" data-q="这些数字是怎么算出来的？">数字来历</button>
+  </div>
+  <form id="report-form" class="mini-agent__form" autocomplete="off">
+    <label class="sr-only" for="report-input">向报告 Agent 提问</label>
+    <input id="report-input" type="text" placeholder="例：为什么先动设备侧，而不是先上系统？">
+    <button type="submit">提问</button>
+  </form>
+</section>
+<button id="report-agent-fab" class="mini-fab report-fab" type="button" aria-label="打开报告 Agent">报告 Agent</button>
+
 <script src="assets/engine.js?v=20261108"></script>
 <script src="assets/provenance.js?v=20261108"></script>
-<script src="assets/ai-card.js?v=20261108"></script>
-<script type="module" src="assets/ai-visibility.mjs?v=20261108"></script>
-<script src="assets/app.js?v=20261108"></script>
+<script src="assets/ai-card.js?v=20261110c"></script>
+<script src="assets/app.js?v=20261110e"></script>
+<script src="assets/report-reader.js?v=20261110f"></script>
+<script src="assets/mobile-nav.js?v=20261114"></script>
+<script src="assets/reveal.js?v=20261110"></script>
+<script src="assets/header.js?v=20261116"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
 </body>
 </html>

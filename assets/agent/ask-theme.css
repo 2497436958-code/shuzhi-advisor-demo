@@ -1,0 +1,220 @@
+/* 智能问答：深色底、宋体、圆角气泡 + 方角面板（标题恢复白色、缩小） */
+
+.page-ask .ask-title {
+  color: #f4ece1;
+  font-size: clamp(26px, 2.4vw, 34px);
+  letter-spacing: .02em;
+  font-family: "Source Han Serif SC", "Site CJK Serif", "Noto Serif CJK SC", serif;
+}
+
+/* 对话面板：方角，气泡圆角 */
+.page-ask .ask-chat {
+  background: linear-gradient(165deg, #0b2133, #0e2a3f);
+  border: 1px solid rgba(237, 168, 90, .26);
+  border-radius: 0;
+}
+.page-ask .ask-flow {
+  font-family: "Source Han Serif SC", "Site CJK Serif", "Noto Serif CJK SC", serif;
+}
+.page-ask .bubble {
+  background: #10283c;
+  border: 1px solid #22405a;
+  border-radius: 16px;
+  color: #e9dfd0;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.95;
+  padding: 12px 16px;
+}
+.page-ask .msg--user .bubble {
+  background: #1c3a52;
+  border-color: #2c5573;
+  border-radius: 16px;
+  color: #f6efdf;
+}
+
+/* 输入区 */
+.page-ask .ask-composer {
+  border-top: 1px solid rgba(157, 187, 203, .2);
+  background: transparent;
+}
+.page-ask .ask-composer input {
+  background: rgba(4, 16, 26, .7);
+  border: 1px solid rgba(157, 187, 203, .3);
+  color: #e9dfd0;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+.page-ask .ask-send {
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  background: rgba(237, 168, 90, .14);
+  border: 1px solid rgba(237, 168, 90, .55);
+  color: #f6ecdd;
+  font-size: 16.5px;
+  padding: 0 22px;
+  min-width: 88px;
+}
+.page-ask .ask-send:hover { background: rgba(237, 168, 90, .24); }
+.page-ask .ask-suggest button {
+  background: none;
+  border: 1px solid rgba(157, 187, 203, .3);
+  color: #c9d6df;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 15.5px;
+}
+.page-ask .ask-suggest button:hover { border-color: rgba(237, 168, 90, .55); color: #eda85a; }
+
+/* 折叠面板 */
+.page-ask .panel--fold .panel__fold {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: none; border: 0; padding: 14px 16px; cursor: pointer; text-align: left;
+}
+.page-ask .panel--fold .panel__chev { margin-left: auto; color: #8aa3b6; transition: transform .2s; }
+.page-ask .panel--fold.is-open .panel__chev { transform: rotate(180deg); }
+.page-ask .panel__fold-body { padding: 0 16px 14px; }
+
+/* 企业档案 */
+.page-ask .archive-open {
+  display: inline-block; margin: 2px 0 10px; padding: 5px 10px;
+  font-size: 12.5px; color: #eda85a; text-decoration: none;
+  border: 1px solid rgba(237, 168, 90, .45);
+}
+.page-ask .archive-open:hover { background: rgba(237, 168, 90, .12); color: #f5c98a; }
+.page-ask .archive-list { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
+.archive-item {
+  width: 100%;
+  display: flex; align-items: baseline; gap: 10px;
+  background: #0a1f30; border: 1px solid #23415a; border-radius: 0;
+  padding: 9px 11px; cursor: pointer; text-align: left;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+}
+.archive-item:hover { border-color: rgba(237, 168, 90, .5); background: #103047; }
+.archive-item__title { flex: 1 1 auto; font-size: 15px; color: #e9dfd0; }
+.archive-item__meta { font-size: 12.5px; color: #8aa3b6; white-space: nowrap; }
+
+.archive-dialog {
+  width: min(760px, calc(100vw - 40px));
+  max-height: 82vh;
+  border: 1px solid #2a4a63;
+  background: #08192a;
+  color: #e9dfd0;
+  padding: 0;
+}
+.archive-dialog::backdrop { background: rgba(3, 10, 18, .72); }
+.archive-dialog__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid #23415a;
+}
+.archive-dialog__head h2 {
+  margin: 0; font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 18px; color: #f4ece1;
+}
+.archive-dialog__close {
+  background: none; border: 0; color: #9db4c4; font-size: 28px; line-height: 1; cursor: pointer;
+}
+.archive-dialog__close:hover { color: #eda85a; }
+.archive-dialog__body {
+  margin: 0; padding: 18px 20px 24px; overflow: auto; max-height: 68vh;
+  white-space: normal; word-break: normal;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 15.5px; line-height: 1.95; color: #d9e3ea;
+}
+.archive-dialog__body p { margin: 0 0 12px; }.archive-dialog__body h3, .archive-dialog__body h4 {
+  margin: 20px 0 8px; font-size: 17px; font-weight: 600; color: #f4ece1;
+}
+.archive-dialog__body h3:first-child, .archive-dialog__body h4:first-child { margin-top: 0; }
+.archive-dialog__body ul { margin: 0 0 12px; padding-left: 20px; }
+.archive-dialog__body li { margin: 2px 0; }
+.archive-dialog__table {
+  width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14.5px;
+}
+.archive-dialog__table th, .archive-dialog__table td {
+  border: 1px solid rgba(237, 168, 90, .3); padding: 7px 10px;
+  text-align: left; vertical-align: top;
+}
+.archive-dialog__table th {
+  background: rgba(237, 168, 90, .14); color: #f4ece1; font-weight: 600;
+}
+.archive-dialog__table td { color: #d9e3ea; }
+
+/* 依据抽屉：白底深字，标签与标题同排 */
+.page-ask .provenance__ref {
+  background: #fbf7ee !important;
+  border: 1px solid #e7ddcc !important;
+  border-radius: 0 !important;
+  padding: 12px 14px !important;
+}
+.page-ask .provenance__ref-head { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 8px; }
+.page-ask .provenance__kind {
+  flex: 0 0 auto; color: #8a5a1f !important; background: #f3e7d3 !important;
+  border: 1px solid #dcc6a2 !important; border-radius: 0 !important;
+  font-size: 12.5px; padding: 1px 7px;
+}
+.page-ask .provenance__ref-title {
+  flex: 1 1 auto; min-width: 0; color: #241f19 !important;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 16px; line-height: 1.6;
+}
+.page-ask .provenance__quote { color: #3a342c !important; font-size: 15px; line-height: 1.9; }
+.page-ask .provenance__doc, .page-ask .provenance__note { color: #6b6157 !important; font-size: 14px; }
+.page-ask .provenance__close { font-size: 26px; }
+
+/* 深度思考 */
+.page-ask .think { background: rgba(237, 168, 90, .05); border-left-color: rgba(237, 168, 90, .45); }
+.page-ask .think__para {
+  color: #c8d6e0;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 14.5px;
+}
+
+@media (max-width: 980px) {
+  .page-ask .bubble { font-size: 15.5px; }
+}
+
+/* 调用链字体 */
+.page-ask .trace li, .page-ask .trace__label, .page-ask .trace__meta, .page-ask .trace__idx {
+  font-family: "Source Han Serif SC", "Site CJK Serif", "Noto Serif CJK SC", serif;
+  font-size: 15.5px;
+}
+
+/* 整页不滚动，只有对话区滚动 */
+.page-ask { height: 100vh; overflow: hidden; }
+.page-ask main {
+  height: 100vh;
+  box-sizing: border-box;
+  padding-top: 86px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.page-ask .ask-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.page-ask .ask-chat { min-height: 0; display: flex; flex-direction: column; }
+.page-ask .ask-flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(237, 168, 90, .45) rgba(255, 255, 255, .04);
+}
+.page-ask .ask-flow::-webkit-scrollbar { width: 8px; }
+.page-ask .ask-flow::-webkit-scrollbar-track { background: rgba(255, 255, 255, .04); }
+.page-ask .ask-flow::-webkit-scrollbar-thumb {
+  background: rgba(237, 168, 90, .35);
+  border-radius: 4px;
+}
+.page-ask .ask-flow::-webkit-scrollbar-thumb:hover { background: rgba(237, 168, 90, .55); }
+.page-ask .ask-side { overflow-y: auto; min-height: 0; padding-right: 4px; }
+
+/* 快捷问题与输入框之间留出间距，避免两条线贴在一起 */
+.page-ask .ask-suggest {
+  padding: 12px 14px 16px;
+  margin: 0;
+  border-top: 1px solid rgba(157, 187, 203, .14);
+}
+.page-ask .ask-composer { border-top: 1px solid rgba(157, 187, 203, .2); }
+
+@media (max-height: 780px) {
+  .page-ask main { padding-top: 78px; }
+}

@@ -1166,7 +1166,7 @@ caption {
 }
 
 /* 滚动进入 */
-.reveal {
+html.js .reveal:not(.in) {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity var(--t-reveal) var(--ease-out),

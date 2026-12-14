@@ -1,8 +1,8 @@
 {
-  "name": "ap3_只做数据采集不做分析.json",
-  "note": "反模式 AP3：自动采集覆盖 7 个环节，决策支持场景仍为一级",
+  "name": "温州德茂电器",
+  "note": "46 个采集点位的数据存了三年，没有一条规则、没有一次分析",
   "profile": {
-    "name": "ap3_只做数据采集不做分析.json",
+    "name": "温州德茂电器有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -89,7 +89,7 @@
   },
   "result": {
     "profile": {
-      "name": "ap3_只做数据采集不做分析.json",
+      "name": "温州德茂电器有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

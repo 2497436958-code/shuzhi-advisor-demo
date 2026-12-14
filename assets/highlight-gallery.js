@@ -136,6 +136,8 @@
         if (on) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
+      const chapter = document.getElementById("scroll-chapter");
+      if (chapter) chapter.textContent = frames[index].dataset.title || "";
     }
   }
 

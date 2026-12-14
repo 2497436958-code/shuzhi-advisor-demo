@@ -47,9 +47,9 @@
       }
       case "compare": {
         const alias = [
-          [/ap0|无等级/, "ap0_无等级.json"], [/ap1|只买设备不联网/, "ap1_只买设备不联网.json"],
-          [/ap2|只上系统不跑流程/, "ap2_只上系统不跑流程.json"], [/ap3|只做数据采集不做分析/, "ap3_只做数据采集不做分析.json"],
-          [/ap4|只追补贴不建能力/, "ap4_只追补贴不建能力.json"], [/baseline|二级规范级/, "baseline_二级规范级.json"],
+          [/ap0|无等级|久合/, "ap0_无等级.json"], [/ap1|泰隆/, "ap1_只买设备不联网.json"],
+          [/ap2|锦程/, "ap2_只上系统不跑流程.json"], [/ap3|德茂/, "ap3_只做数据采集不做分析.json"],
+          [/ap4|恒晟/, "ap4_只追补贴不建能力.json"], [/baseline|二级规范级|华翔/, "baseline_二级规范级.json"],
         ].find(([re]) => re.test(String(text)));
         const current = session && session.profileName;
         const fallback = current === "baseline_二级规范级.json"
@@ -135,7 +135,14 @@
     return [];
   }
 
-  const STRATEGIES = { rules, llm, mock };
+  // 同一套执行层，换模型只换 model 标识：服务端未开通时由上层回退到规则计划器
+  const withModel = (options, model) => Object.assign({}, options, {
+    llm: Object.assign({}, (options && options.llm) || {}, { model }),
+  });
+  const claude = (intent, text, session, options) => llm(intent, text, session, withModel(options, "claude-sonnet-4"));
+  const chatgpt = (intent, text, session, options) => llm(intent, text, session, withModel(options, "gpt-4o-mini"));
+
+  const STRATEGIES = { rules, llm, mock, "llm-claude": claude, "llm-chatgpt": chatgpt };
 
   function get(name) {
     return STRATEGIES[name] || rules;

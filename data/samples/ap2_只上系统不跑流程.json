@@ -1,8 +1,8 @@
 {
-  "name": "ap2_只上系统不跑流程.json",
-  "note": "反模式 AP2：采集项 5 全覆盖，但生产管控/质量管理仍为一级",
+  "name": "绍兴柯桥锦程纺织",
+  "note": "ERP 与 MES 都上了，MES 只到工单下达；报工靠下班补录，及时率 41%",
   "profile": {
-    "name": "ap2_只上系统不跑流程.json",
+    "name": "绍兴柯桥锦程纺织有限公司",
     "provenance": "未标注",
     "answers": {
       "1": [
@@ -87,7 +87,7 @@
   },
   "result": {
     "profile": {
-      "name": "ap2_只上系统不跑流程.json",
+      "name": "绍兴柯桥锦程纺织有限公司",
       "provenance": "未标注"
     },
     "evaluation": {

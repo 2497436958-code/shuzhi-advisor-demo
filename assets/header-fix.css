@@ -1,0 +1,33 @@
+/* 顶栏统一：滚动后压在内容之上，底色做实，标题与导航加粗 */
+.topbar { z-index: 300; }
+
+.topbar.is-stuck {
+  background: #061626 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 12px 32px -22px rgba(0, 0, 0, .95);
+}
+
+.topbar.is-stuck .brand-name,
+.topbar.is-stuck .brand-sub,
+.topbar.is-stuck .topnav a {
+  font-weight: 700;
+}
+
+.topbar.is-stuck .topnav a.is-current { color: #eda85a; }
+
+
+/* 封面顶栏字号：所有页面一致 */
+.topbar .brand-name { font-size: 18px; }
+/* 英文全称较长，缩字号并禁止换行，避免与导航挤在一起 */
+.topbar .brand-sub { font-size: 11.5px; letter-spacing: .02em; white-space: nowrap; }
+.topbar .topnav a { font-size: 17px; }
+
+/* 标志：改用矢量图形，去掉原来的描边圆圈与外框 */
+.topbar .brand-mark {
+  width: 46px; height: 46px;
+  background: none; border: 0; border-radius: 0; padding: 0;
+  color: inherit; box-shadow: none; overflow: hidden;
+}
+.topbar .brand-mark img { display: block; width: 100%; height: 100%; }

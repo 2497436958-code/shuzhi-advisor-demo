@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手机版展示 · 数改指导智能体</title>
+<meta name="description" content="数改指导智能体在手机上的实际界面：可以直接在手机框里点击操作的五个页面。">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
+<link rel="stylesheet" href="assets/styles.css?v=20261110">
+<link rel="stylesheet" href="assets/redesign.css?v=20261110">
+<link rel="stylesheet" href="assets/typography.css?v=20261110">
+<link rel="stylesheet" href="assets/subpage.css?v=20261110">
+<link rel="stylesheet" href="assets/showcase.css?v=20261110">
+<link rel="stylesheet" href="assets/environment.css?v=20261110">
+<link rel="stylesheet" href="assets/mobile.css?v=20261115b">
+<script src="assets/environment.js?v=20261110"></script>
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
+</head>
+<body class="page-mobile">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
+      <span class="brand-text">
+        <span class="brand-name">数改指导智能体</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="index.html#method">评测方法</a>
+      <a href="index.html#scenario-atlas">应用场景</a>
+      <a href="highlights.html">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
+      <a href="report.html">示例报告</a>
+      <a href="ask.html">智能问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="mobile-hero">
+    <div class="mobile-hero-copy">
+      <p class="mobile-kicker">Mobile · 可操作</p>
+      <h1>右边这台手机，<em>可以直接点。</em></h1>
+      <p>不是截图，是正在运行的真实页面。切换下面的五个标签，就能在手机尺寸里滚动、点菜单、填表、提问——和评委在自己手机上打开是同一个东西。页面按 390px 宽渲染，字号、按钮、表格都走移动端那一套。</p>
+      <ul class="mobile-hero-list">
+        <li>顶部右侧的菜单可展开，七项一次看全</li>
+        <li>按钮全宽 52px，拇指点得到</li>
+        <li>政策表在窄屏转成卡片，不横向滚动</li>
+      </ul>
+
+      <div class="mobile-open">
+        <img src="assets/img/qr-demo.png" alt="手机版体验二维码" width="120" height="120" loading="lazy">
+        <div>
+          <p><strong>在自己手机上打开</strong></p>
+          <p>扫码，或直接访问<br><code>warning-across-designed-firewall.trycloudflare.com</code></p>
+          <p>智能问答访问码：<code>shuzhi-2026</code></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-demo">
+      <div class="mobile-tabs" role="tablist" aria-label="选择在手机里打开的页面">
+        <button type="button" role="tab" class="is-active" data-src="index.html" aria-selected="true">首页</button>
+        <button type="button" role="tab" data-src="highlights.html" aria-selected="false">工具亮点</button>
+        <button type="button" role="tab" data-src="policy.html" aria-selected="false">政策坐标</button>
+        <button type="button" role="tab" data-src="report.html" aria-selected="false">示例报告</button>
+        <button type="button" role="tab" data-src="ask.html" aria-selected="false">智能问答</button>
+      </div>
+
+      <div class="phone phone-live">
+        <div class="phone-viewport">
+          <iframe id="demo-frame" src="index.html" title="手机版页面预览" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <p class="mobile-demo-hint">在上面的手机里直接操作；需要全屏体验，<a id="demo-open" href="index.html" target="_blank" rel="noopener">在新窗口打开当前页</a>。</p>
+    </div>
+  </section>
+
+  <section class="mobile-features" aria-label="移动端改造要点">
+    <article><strong>抽屉导航</strong><span>右上角菜单，七项一次看全，44×44 触控区</span></article>
+    <article><strong>字号下限</strong><span>正文 16px 起，按钮 18px，最小信息 14.5px</span></article>
+    <article><strong>单手操作</strong><span>主按钮全宽 52px，竖向排列，拇指够得到</span></article>
+    <article><strong>表格转卡片</strong><span>政策表在窄屏拆成单条卡片，不再横向滚动</span></article>
+  </section>
+
+  <section class="mobile-screens" aria-label="五屏说明">
+    <article class="mobile-screen">
+      <div class="mobile-screen-copy">
+        <span class="screen-tag">01 首屏</span>
+        <h2>先给结论，再给入口</h2>
+        <p>标题、三行说明、两个全宽按钮，从上到下一条线读完；数字摆在按钮下面。导航收进右上角，不遮挡内容。</p>
+        <a class="screen-link" href="index.html" target="_blank" rel="noopener">在新窗口打开 →</a>
+      </div>
+    </article>
+
+    <article class="mobile-screen">
+      <div class="mobile-screen-copy">
+        <span class="screen-tag">02 工具亮点</span>
+        <h2>四段亮点，改成顺序读</h2>
+        <p>桌面端的翻页画廊在手机上取消吸附，四段依次出现，滑到底就是全部内容，不会因为动画没触发而漏看。</p>
+        <a class="screen-link" href="highlights.html" target="_blank" rel="noopener">在新窗口打开 →</a>
+      </div>
+    </article>
+
+    <article class="mobile-screen">
+      <div class="mobile-screen-copy">
+        <span class="screen-tag">03 政策坐标</span>
+        <h2>17 条政策，不用横着滑</h2>
+        <p>六个关键数字单列成卡；政策表在窄屏拆成一条条卡片，编号、文件名、发布机关、日期排成四行，点标题直接打开原文。</p>
+        <a class="screen-link" href="policy.html" target="_blank" rel="noopener">在新窗口打开 →</a>
+      </div>
+    </article>
+
+    <article class="mobile-screen">
+      <div class="mobile-screen-copy">
+        <span class="screen-tag">04 示例报告</span>
+        <h2>手机上填完，同一页出结果</h2>
+        <p>选一份示例企业或自己填，提交后在同一页看到等级判定、场景短板、改造排序和负面清单，不用来回跳页。</p>
+        <a class="screen-link" href="report.html" target="_blank" rel="noopener">在新窗口打开 →</a>
+      </div>
+    </article>
+
+    <article class="mobile-screen">
+      <div class="mobile-screen-copy">
+        <span class="screen-tag">05 智能问答</span>
+        <h2>对话与调用链，收进一列</h2>
+        <p>进入后直接提问，访问码写在同一页；回答里的数字来自确定性计算，政策句子挂原文，调用链排在对话下方。</p>
+        <a class="screen-link" href="ask.html" target="_blank" rel="noopener">在新窗口打开 →</a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="mobile-guide" aria-label="演示导览">
+    <h2>演示导览</h2>
+    <p>照着这张表走一遍，六分钟视频里手机部分大约占 60—90 秒。</p>
+    <table>
+      <thead>
+        <tr><th>屏</th><th>这一屏看什么</th><th>演示时怎么讲</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>首屏</td>
+          <td>标题、两个按钮、三个数字</td>
+          <td>先说清楚这是给谁用的；不念功能清单，直接点「开始评测」</td>
+        </tr>
+        <tr>
+          <td>工具亮点</td>
+          <td>四段亮点逐条</td>
+          <td>只讲第一段和第三段：判据从哪来、顺序怎么排</td>
+        </tr>
+        <tr>
+          <td>政策坐标</td>
+          <td>六个数字、17 条政策</td>
+          <td>当场点开一条政策原文，证明不是自己编的</td>
+        </tr>
+        <tr>
+          <td>示例报告</td>
+          <td>等级、短板、排序、负面清单</td>
+          <td>选一份样本，指出它卡在哪一级、下一步先做什么</td>
+        </tr>
+        <tr>
+          <td>智能问答</td>
+          <td>一轮问答与调用链</td>
+          <td>问「我现在是什么等级」，让评委看右边那几步</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><strong>参考文件</strong>：<br>
+    工业和信息化部办公厅《中小企业数字化水平评测指标（2024 年版）》（工信厅企业〔2024〕56 号）<br>
+    附件（一）数字化基础、管理及成效评测表<br>
+    附件（二）数字化经营应用场景等级判定表</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const frame = document.getElementById("demo-frame");
+  const openLink = document.getElementById("demo-open");
+  const tabs = [...document.querySelectorAll(".mobile-tabs button")];
+  if (!frame || !tabs.length) return;
+
+  function select(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    const src = tab.dataset.src;
+    if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+    if (openLink) openLink.href = src;
+  }
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => select(tab)));
+})();
+</script>
+<script src="assets/mobile-nav.js?v=20261114"></script>
+<script src="assets/header.js?v=20261116"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
+</body>
+</html>

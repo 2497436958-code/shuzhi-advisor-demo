@@ -1,0 +1,299 @@
+/* report-reader.css —— 把诊断报告放进"纸面阅读器"里
+   复用 policy-reader.css 的 .reader / .reader-toc / .reader-paper 骨架，
+   这里只做纸面配色与模块化版式的覆盖。 */
+
+.report-body { background: #071a2b; }
+
+.report-reader { max-width: 1560px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* ---------- 左侧深目录 ---------- */
+.report-toc .reader-tree__group {
+  margin: 14px 0 4px; font-size: 12px; letter-spacing: .14em;
+  color: #7f93a4; text-transform: uppercase;
+}
+.report-toc .reader-tree a { font-size: 14.5px; line-height: 1.7; padding: 5px 0; }
+.report-toc .reader-tree a.is-sub {
+  display: block; padding-left: 0; font-size: 13.5px; color: #9db0c0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; word-break: break-word;
+}
+.report-toc .reader-tree a.is-sub span { color: #7f93a4; }
+.report-toc .reader-empty { font-size: 13.5px; line-height: 1.8; color: #7f93a4; margin: 10px 0 0; }
+
+/* ---------- 纸面：整体换色 ---------- */
+.report-paper {
+  color: #2c2620;
+  background: #f8f4ec;
+  padding: 34px 40px 44px;
+  font-size: 16px;
+  line-height: 1.95;
+}
+.report-paper h2, .report-paper h3, .report-paper h4 {
+  color: #1f1a14; font-family: var(--font-display);
+}
+.report-paper a { color: #8a5a1f; }
+.report-paper ::selection { background: rgba(237, 168, 90, .35); }
+
+/* 占位 */
+.report-placeholder h2 { font-size: 26px; margin: 0 0 14px; }
+.report-placeholder p { font-size: 15.5px; line-height: 1.95; color: #574c3f; max-width: 46em; }
+
+/* 概览块 */
+.report-paper .result-head {
+  background: transparent; border: 0; border-bottom: 1px solid #ded3bf;
+  padding: 0 0 26px; margin: 0 0 30px; box-shadow: none;
+}
+.report-paper .judge-strip { background: #ded3bf; }
+.report-paper .gauge { display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start; }
+.report-paper .gauge-label {
+  font-size: 13.5px; letter-spacing: .1em; color: #4a4034 !important; font-weight: 600;
+}
+.report-paper .gauge-num { font-size: clamp(46px, 5vw, 64px); color: #1f1a14; font-family: var(--font-display); }
+.report-paper .gauge-max { font-size: 15px; color: #8a7a63; }
+.report-paper .level-name { font-size: clamp(26px, 2.6vw, 34px); color: #1f1a14; font-family: var(--font-display); }
+.report-paper .level-chip {
+  font-size: 13.5px; color: #8a5a1f; border: 1px solid #d9c39c; padding: 3px 10px;
+  background: #fbf3e6;
+}
+.report-paper .rail { background: #e6dcc9; }
+.report-paper .rail-fill { background: linear-gradient(90deg, #b2763c, #eda85a); }
+.report-paper .rail-ticks i { background: #cdbfa6; }
+.report-paper .rail-knob { background: #b2763c; border-color: #fff; }
+.report-paper .rail-labels span { color: #8a7a63; font-size: 12px; }
+.report-paper .gap-line { font-size: 15.5px; color: #574c3f; }
+
+.report-paper .judge-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  margin-top: 26px; background: #ded3bf; border: 1px solid #ded3bf;
+}
+.report-paper .judge-strip > * { background: #fbf7ee; padding: 14px 16px; font-size: 14px; color: #4a4034; }
+.report-paper .judge-strip > *,
+.report-paper .judge-strip > * * { color: #4a4034 !important; }
+.report-paper .judge-strip > * b,
+.report-paper .judge-strip > * strong { color: #1f1a14 !important; font-size: 15px; }
+
+/* ---------- 章节 ---------- */
+.report-paper .result-layout { display: block; background: transparent; padding: 0; }
+.report-paper .result-body { background: transparent; padding: 0; }
+.report-paper .out-section { background: transparent; border: 0; padding: 0; }
+.report-paper .toc { display: none; }
+.report-paper .out-section { margin-bottom: 44px; }
+.report-paper .out-head {
+  display: flex; align-items: baseline; gap: 12px;
+  border-bottom: 2px solid #1f1a14; padding-bottom: 10px; margin-bottom: 22px;
+}
+.report-paper .out-head .n { color: #b2763c; font-size: 13px; letter-spacing: .14em; }
+.report-paper .out-head h3 { font-size: clamp(21px, 2vw, 26px); margin: 0; }
+.report-paper .out-head .sub { margin-left: auto; font-size: 13.5px; color: #8a7a63; }
+
+/* ---------- 诊断卡片：纸面版 ---------- */
+.report-paper .ai-card {
+  border: 1px solid #e2d7c3; border-left: 3px solid #b2763c;
+  background: #fdfaf3; padding: 20px 22px; margin-bottom: 18px;
+  cursor: pointer; transition: box-shadow .18s ease, border-color .18s ease;
+}
+.report-paper .ai-card:hover { box-shadow: 0 6px 20px -14px rgba(60, 44, 22, .8); }
+.report-paper .ai-card.is-focus { border-color: #b2763c; box-shadow: 0 0 0 2px rgba(178, 118, 60, .22); }
+.report-paper .ai-card__kind {
+  font-size: 13.5px; color: #8a5a1f !important; letter-spacing: .04em;
+  background: #f6ecd9 !important; border: 1px solid #e3d2b4;
+  padding: 3px 10px; display: inline-block;
+}
+/* 组件自带的是深色主题字色，纸面上必须全部改深 */
+.report-paper .ai-card__strength,
+.report-paper .ai-card__strength * { color: #7b6a52 !important; }
+.report-paper .ai-card__quote { color: #4a4034 !important; }
+.report-paper .ai-card__reasons b { color: #1f1a14 !important; }
+.report-paper .ai-card__reasons span { color: #3f372d !important; }
+.report-paper .ai-card__reasons .idx { color: #b2763c !important; }
+.report-paper .ai-card__facts,
+.report-paper .ai-card__facts * { color: #5b5044 !important; }
+.report-paper .ai-card__facts b { color: #1f1a14 !important; }
+.report-paper .ai-card .btn,
+.report-paper .ai-card button {
+  color: #7a4f1c !important; border-color: #d9c39c !important; background: #fbf3e6 !important;
+  font-size: 13.5px;
+}
+.report-paper .ai-card .btn:hover,
+.report-paper .ai-card button:hover { background: #f3e7d3 !important; }
+.report-paper .ai-card__strength .dot { border-color: #b8a68a; }
+.report-paper .ai-card__conclusion { font-size: 19px; line-height: 1.6; color: #1f1a14; margin: 8px 0 12px; }
+.report-paper .ai-card__quote {
+  font-size: 15px; line-height: 1.9; color: #4a4034;
+  border-left: 2px solid #d9c39c; padding-left: 14px; margin: 0 0 14px;
+}
+.report-paper .ai-card__reasons { list-style: none; margin: 0; padding: 0; }
+.report-paper .ai-card__reasons li {
+  display: flex; gap: 10px; font-size: 15px; line-height: 1.9; margin-bottom: 9px; color: #3f372d;
+}
+.report-paper .ai-card__reasons .idx { color: #b2763c; flex: none; }
+.report-paper .ai-card__reasons b { color: #1f1a14; font-weight: 600; }
+
+/* 等级三步流（替代四个方框） */
+.report-paper .judge-strip {
+  display: block; background: transparent; border: 0; margin-top: 26px;
+}
+.report-paper .judge-flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.report-paper .jf-step {
+  flex: 1 1 190px; background: #fbf7ee; border: 1px solid #ded3bf;
+  border-top: 3px solid #b2763c; padding: 14px 16px;
+}
+.report-paper .jf-no { display: block; font-size: 11.5px; letter-spacing: .16em; color: #b2763c; }
+.report-paper .jf-label { display: block; font-size: 13.5px; color: #7b6a52; margin: 5px 0 7px; letter-spacing: .04em; }
+.report-paper .jf-text { margin: 0; font-size: 15.5px; line-height: 1.8; color: #2c2620; }
+.report-paper .jf-arrow { align-self: center; color: #b2763c; font-size: 17px; }
+
+/* 验收口径：带圈序号 + 竖线箭头链 */
+.report-paper .step-accept { margin-top: 16px; border-top: 1px dashed #e2d7c3; padding-top: 14px; }
+.report-paper .step-accept > b { display: block; font-size: 14px; color: #7b6a52; letter-spacing: .06em; margin-bottom: 4px; }
+.report-paper .accept-chain { list-style: none; margin: 10px 0 0; padding: 0; }
+.report-paper .accept-chain li { position: relative; display: flex; gap: 12px; padding-bottom: 16px; }
+.report-paper .accept-chain li::before {
+  content: ""; position: absolute; left: 11px; top: 26px; bottom: 0;
+  width: 1px; background: #e2d7c3;
+}
+.report-paper .accept-chain li:last-child { padding-bottom: 0; }
+.report-paper .accept-chain li:last-child::before { display: none; }
+.report-paper .accept-chain .cir {
+  flex: none; width: 23px; height: 23px; line-height: 21px; text-align: center;
+  border: 1px solid #b2763c; border-radius: 50%; background: #fbf3e6;
+  color: #8a5a1f; font-size: 13px;
+}
+.report-paper .accept-text { font-size: 15px; line-height: 1.9; color: #3f372d; }
+.report-paper .accept-goal { display: block; font-family: var(--font-display); font-size: 16px; color: #1f1a14; }
+.report-paper .accept-req { display: block; color: #5b5044; margin-top: 3px; }
+
+/* ---------- 依据抽屉：与纸面统一 ---------- */
+.report-paper .provenance__panel,
+.provenance__panel {
+  background: #0b2133; border: 1px solid rgba(237, 168, 90, .35);
+}
+.provenance__ref {
+  border: 1px solid rgba(157, 187, 203, .22) !important;
+  background: rgba(255, 255, 255, .02);
+  padding: 14px 16px !important; margin-bottom: 12px;
+}
+.provenance__ref-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.provenance__kind {
+  font-size: 12px !important; letter-spacing: .06em; padding: 2px 8px !important;
+  background: rgba(237, 168, 90, .16) !important; color: #f0c48c !important;
+  border: 1px solid rgba(237, 168, 90, .38);
+}
+.provenance__ref-title { font-size: 15px !important; color: #eef2ef !important; line-height: 1.7; }
+.provenance__doc { font-size: 13px !important; color: #93a8b8 !important; margin-top: 6px !important; }
+.provenance__quote {
+  font-size: 14.5px !important; line-height: 1.9 !important; color: #cfd9e2 !important;
+  border-left: 2px solid rgba(237, 168, 90, .5); padding-left: 12px; margin-top: 10px !important;
+}
+.provenance__note { font-size: 13.5px !important; color: #9fb2c1 !important; line-height: 1.8 !important; }
+.provenance__meta { display: grid; gap: 8px; margin-top: 14px; }
+.provenance__meta-row { display: flex; gap: 12px; align-items: baseline; }
+.provenance__meta-row dt { flex: 0 0 6.5em; font-size: 13px !important; color: #8ba0b1 !important; letter-spacing: .04em; }
+.provenance__meta-row dd { margin: 0; font-size: 14px !important; line-height: 1.8; color: #dbe4ec !important; }
+
+/* ---------- 纸面去深底：组件自带的深蓝背景一律改浅 ---------- */
+.report-paper :is(.step-accept, .ev-card, .table-wrap, .roi-bar, .donot,
+  .policy-card, .policy-quote, .assumptions, .step-no, .pat, .ev, .ev-body) {
+  background: #fdfaf3 !important;
+  border: 1px solid #e2d7c3 !important;
+  color: #3f372d !important;
+  box-shadow: none !important;
+}
+.report-paper .step-accept { border: 0 !important; border-top: 1px dashed #e2d7c3 !important; background: transparent !important; }
+.report-paper .assumptions { border: 0 !important; border-top: 1px solid #ded3bf !important; background: transparent !important; }
+.report-paper .table-wrap { padding: 14px 16px !important; }
+.report-paper :is(.step-accept, .ev-card, .table-wrap, .roi-bar, .donot,
+  .policy-card, .policy-quote, .assumptions) :is(p, li, span, dd, dt, b, strong, em, td, th, h4, h5) {
+  color: #3f372d !important;
+}
+.report-paper :is(.policy-card, .donot, .ev-card) a { color: #8a5a1f !important; }
+.report-paper .step-no { border: 0 !important; background: transparent !important; color: #b2763c !important; }
+.report-paper .roi-bar > * { background: transparent !important; }
+.report-paper caption { background: transparent !important; }
+.report-paper .active { background: transparent !important; }
+
+/* 键值对：两列网格，去掉中间的大片空白 */
+.report-paper .pairs { display: block !important; }
+.report-paper .pair { display: grid !important; grid-template-columns: 8.5em 1fr; gap: 6px 16px; align-items: baseline; }
+.report-paper .pair dd { margin: 0 !important; }
+.report-paper .step-cases a { white-space: nowrap; }
+
+/* 表格 */
+.report-paper table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14.5px; }
+.report-paper table th, .report-paper table td { border: 1px solid #ded3bf; padding: 9px 11px; text-align: left; vertical-align: top; }
+.report-paper table th {
+  background: #f3ead9; color: #3a2f22; font-weight: 600;
+  text-align: center !important; white-space: nowrap;
+}
+.report-paper table tbody tr:nth-child(even) td { background: rgba(243, 234, 217, .35); }
+.report-paper .rank-table td { font-size: 14.5px; }
+.report-paper .rank-table caption {
+  caption-side: top; text-align: left; font-size: 13px; line-height: 1.8;
+  color: #6b5c49; padding-bottom: 10px;
+}
+.report-paper .rank-table .rank {
+  display: inline-block; min-width: 34px; text-align: center;
+  border: 1px solid #d9c39c; background: #fbf3e6; color: #7a4f1c;
+  font-size: 13px; padding: 1px 6px;
+}
+
+/* 改造路径：层级与字号 */
+.report-paper .step-card { border: 1px solid #e2d7c3; background: #fdfaf3; padding: 20px 22px; margin-bottom: 16px; }
+.report-paper .step-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.report-paper .step-no { font-size: 12.5px; letter-spacing: .12em; color: #b2763c; }
+.report-paper .step-title {
+  font-family: var(--font-display); font-size: 20px; line-height: 1.6; color: #1f1a14;
+}
+.report-paper .pairs { margin: 14px 0 0; }
+.report-paper .pair { display: flex; gap: 12px; margin-bottom: 10px; align-items: baseline; }
+.report-paper .pair dt { flex: 0 0 7.5em; font-size: 13.5px; color: #7b6a52; letter-spacing: .04em; }
+.report-paper .pair dd { margin: 0; font-size: 15px; line-height: 1.9; color: #2c2620; }
+.report-paper .pair dd .scene-name, .report-paper .pair dd strong { font-family: var(--font-display); font-size: 16.5px; color: #1f1a14; }
+.report-paper .step-cases a {
+  color: #8a5a1f; text-decoration: none; border-bottom: 1px dashed #c9a97a;
+  font-size: 14.5px; margin-right: 10px;
+}
+.report-paper .step-cases a:hover { color: #6b4415; border-bottom-style: solid; }
+
+.report-paper .step-cause { margin-top: 16px; border-top: 1px dashed #e2d7c3; padding-top: 14px; }
+.report-paper .step-cause b { display: block; font-size: 14px; color: #7b6a52; letter-spacing: .06em; margin-bottom: 8px; }
+.report-paper .cause-line { font-size: 15px; line-height: 1.95; color: #3f372d; }
+
+/* 折叠块 */
+.report-paper .assumptions { border-top: 1px solid #ded3bf; margin-top: 30px; padding-top: 16px; }
+.report-paper .assumptions summary { font-size: 15px; color: #574c3f; cursor: pointer; }
+.report-paper .assumptions dt { font-size: 14px; color: #8a7a63; margin-top: 10px; }
+.report-paper .assumptions dd { font-size: 14.5px; color: #3f372d; margin: 4px 0 0; }
+
+/* ---------- 段落批注浮层 ---------- */
+.report-tip {
+  position: fixed; z-index: 120; max-width: 340px; max-height: 56vh; overflow: auto;
+  background: #0b2133; color: #e9ede8;
+  border: 1px solid rgba(237, 168, 90, .45);
+  padding: 12px 14px; font-size: 13.5px; line-height: 1.8;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .9);
+}
+.report-body .sel-chip {
+  position: fixed; z-index: 130; transform: none;
+  font-family: "Source Han Serif SC", "Site CJK Serif", serif;
+  font-size: 13.5px; padding: 7px 12px;
+  border: 1px solid rgba(237, 168, 90, .55); background: #0d2436; color: #f6ecdd;
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .9); cursor: pointer;
+}
+.report-body .sel-chip:hover { background: #143349; color: #eda85a; }
+.report-tip strong { display: block; color: #eda85a; font-size: 13px; letter-spacing: .04em; margin-bottom: 6px; }
+.report-tip a { color: #9dc9f2; }
+
+/* 段首锚点标记 */
+.report-paper .anchor-dot {
+  display: inline-block; width: 15px; height: 15px; margin-left: 6px;
+  border: 1px solid #b2763c; color: #b2763c; font-size: 10px; line-height: 13px;
+  text-align: center; vertical-align: super; cursor: help; border-radius: 50%;
+}
+.report-paper .anchor-dot:hover { background: #b2763c; color: #fff; }
+
+@media (max-width: 1024px) {
+  .report-reader { padding: 0 16px 60px; }
+  .report-paper { padding: 28px 22px 36px; }
+  .report-paper .judge-strip { grid-template-columns: repeat(2, 1fr); }
+}

@@ -21,7 +21,7 @@
   const noopLabel = { textContent: "" };
   const button = document.getElementById("cinema-toggle") || noopToggle;
   const buttonLabel = document.getElementById("cinema-toggle-label") || noopLabel;
-  if (!hero || !canvas) return;
+  if (!hero || !canvas || document.documentElement.dataset.effects === 'reduced') return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -348,7 +348,7 @@
     schedule();
   }
   function schedule() {
-    if (!frameId && initialized && !paused && visible && !document.hidden && !reduced.matches) {
+    if (!frameId && initialized && !paused && visible && !document.hidden && !reduced.matches && document.documentElement.dataset.effects !== 'reduced') {
       frameId = requestAnimationFrame(render);
     }
   }
@@ -407,6 +407,10 @@
     event.preventDefault(); unavailable();
   });
 
+  window.addEventListener('advisor:environmentchange', () => {
+    if (document.documentElement.dataset.effects === 'reduced' && frameId) { cancelAnimationFrame(frameId); frameId = 0; }
+    else schedule();
+  });
   const image = new Image();
   image.decoding = "async";
   image.onload = () => { try { setup(image); } catch (err) { unavailable(err); } };

@@ -47,7 +47,9 @@ html = html.replace(/((?:href|src)="assets\/[^"?]+)\?v=[^"]*"/g, '$1"');
 // 单文件离线版不携带子页，避免生成无法打开的相对链接。
 html = html
   .replace(/href="highlights\.html"/g, 'href="#advisor"')
+  .replace(/href="policy\.html"/g, 'href="#advisor"')
   .replace(/href="report\.html(?:\?[^"]*)?"/g, 'href="#advisor"')
+  .replace(/href="mobile\.html"/g, 'href="#advisor"')
   .replace(/href="ask\.html"/g, 'href="#advisor"');
 
 const cssHrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
@@ -85,6 +87,7 @@ for (const f of readdirSync(join(SITE, 'assets', 'img', 'scenes'))) addAsset(`as
   'assets/img/method-aisle.webp',
   'assets/img/report-workbench.webp',
   'assets/img/scenario-cell.webp',
+  'assets/logo-mark-small.svg',
 ].forEach(addAsset);
 
 /* ------------------------------------------------------------ 5. JS 内联 */
@@ -142,18 +145,31 @@ for (const href of cssHrefs.slice(1)) {
   html = html.split(`<link rel="stylesheet" href="${href}">`).join('');
 }
 
-// 标签里写死的图片直接换 data URI
-html = html.replace(/(data-image|src)="(assets\/img\/[^"]+)"/g, (whole, attr, ref) => {
+// 标签里写死的图片直接换 data URI（含 logo 等 assets/ 下的 svg，不只是 img 子目录）
+html = html.replace(/(data-image|src)="(assets\/[^"]+)"/g, (whole, attr, ref) => {
   let uri = null;
   try { uri = dataURI(ref); } catch { return whole; }
   return uri ? `${attr}="${uri}"` : whole;
+});
+
+// favicon 走 <link rel="icon">，不是 img；不内联会留下指向 assets/ 的死链
+html = html.replace(/<link rel="icon"([^>]*?)href="(assets\/[^"]+)"/g, (whole, attrs, ref) => {
+  let uri = null;
+  try { uri = dataURI(ref); } catch { return whole; }
+  return uri ? `<link rel="icon"${attrs}href="${uri}"` : whole;
 });
 
 // 脚本逐个就地替换，顺序不变；第一段前面注入数据表与图片表
 let injected = false;
 for (const src of jsSrcs) {
   const tag = `<script src="${src}"></script>`;
-  const head = injected ? '' : `<script>window.__ASSETS = ${JSON.stringify(assetMap)};</script>\n<script>window.__DATASETS = ${JSON.stringify(datasets)};</script>\n`;
+  if (src.startsWith('http://') || src.startsWith('https://')) {
+    html = html.split(tag).join('');
+    continue;
+  }
+  const head = injected
+    ? ''
+    : `<script>window.__ASSETS = ${JSON.stringify(assetMap)};</script>\n<script>window.__DATASETS = ${JSON.stringify(datasets)};</script>\n<script>\n${read('assets/vendor/three.min.js')}\n</script>\n`;
   html = html.split(tag).join(`${head}<script>\n${loadScript(src)}\n</script>`);
   injected = true;
 }

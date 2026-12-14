@@ -1,0 +1,482 @@
+{
+ "ap0_无等级.json": {
+  "company": "临安久合精工有限公司",
+  "label": "临安久合精工",
+  "slug": "jiuhe",
+  "reader": "archive.html?company=jiuhe",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/jiuhe/经营基线与订单.md",
+    "chars": 1084
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/jiuhe/设备台账.md",
+    "chars": 1161
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/jiuhe/设备联网与采集.md",
+    "chars": 1074
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/jiuhe/维护与停机.md",
+    "chars": 1089
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/jiuhe/生产组织与排产.md",
+    "chars": 1136
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/jiuhe/工单与报工.md",
+    "chars": 1070
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/jiuhe/质量检验与追溯.md",
+    "chars": 1091
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/jiuhe/客诉与不合格品.md",
+    "chars": 1095
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/jiuhe/能耗与计量.md",
+    "chars": 1125
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/jiuhe/信息系统与数据.md",
+    "chars": 1168
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/jiuhe/数字化投入与项目.md",
+    "chars": 1233
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/jiuhe/组织与人员.md",
+    "chars": 1115
+   }
+  ]
+ },
+ "ap1_只买设备不联网.json": {
+  "company": "宁波北仑泰隆机械有限公司",
+  "label": "宁波北仑泰隆机械",
+  "slug": "tailong",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/tailong/经营基线与订单.md",
+    "chars": 1248
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/tailong/设备台账.md",
+    "chars": 1250
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/tailong/设备联网与采集.md",
+    "chars": 1243
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/tailong/维护与停机.md",
+    "chars": 1236
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/tailong/生产组织与排产.md",
+    "chars": 1226
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/tailong/工单与报工.md",
+    "chars": 1250
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/tailong/质量检验与追溯.md",
+    "chars": 1247
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/tailong/客诉与不合格品.md",
+    "chars": 1248
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/tailong/能耗与计量.md",
+    "chars": 1239
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/tailong/信息系统与数据.md",
+    "chars": 1250
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/tailong/数字化投入与项目.md",
+    "chars": 1246
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/tailong/组织与人员.md",
+    "chars": 1240
+   }
+  ],
+  "reader": "archive.html?company=tailong"
+ },
+ "ap2_只上系统不跑流程.json": {
+  "company": "绍兴柯桥锦程纺织有限公司",
+  "label": "绍兴柯桥锦程纺织",
+  "slug": "jincheng",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/jincheng/经营基线与订单.md",
+    "chars": 1129
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/jincheng/设备台账.md",
+    "chars": 1206
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/jincheng/设备联网与采集.md",
+    "chars": 1235
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/jincheng/维护与停机.md",
+    "chars": 1244
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/jincheng/生产组织与排产.md",
+    "chars": 1220
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/jincheng/工单与报工.md",
+    "chars": 1246
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/jincheng/质量检验与追溯.md",
+    "chars": 1249
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/jincheng/客诉与不合格品.md",
+    "chars": 1250
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/jincheng/能耗与计量.md",
+    "chars": 1246
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/jincheng/信息系统与数据.md",
+    "chars": 1245
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/jincheng/数字化投入与项目.md",
+    "chars": 1257
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/jincheng/组织与人员.md",
+    "chars": 1250
+   }
+  ],
+  "reader": "archive.html?company=jincheng"
+ },
+ "ap3_只做数据采集不做分析.json": {
+  "company": "温州德茂电器有限公司",
+  "label": "温州德茂电器",
+  "slug": "demao",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/demao/经营基线与订单.md",
+    "chars": 1182
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/demao/设备台账.md",
+    "chars": 1220
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/demao/设备联网与采集.md",
+    "chars": 1248
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/demao/维护与停机.md",
+    "chars": 1224
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/demao/生产组织与排产.md",
+    "chars": 1243
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/demao/工单与报工.md",
+    "chars": 1215
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/demao/质量检验与追溯.md",
+    "chars": 1239
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/demao/客诉与不合格品.md",
+    "chars": 1255
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/demao/能耗与计量.md",
+    "chars": 1241
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/demao/信息系统与数据.md",
+    "chars": 1238
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/demao/数字化投入与项目.md",
+    "chars": 1245
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/demao/组织与人员.md",
+    "chars": 1246
+   }
+  ],
+  "reader": "archive.html?company=demao"
+ },
+ "ap4_只追补贴不建能力.json": {
+  "company": "湖州恒晟木业有限公司",
+  "label": "湖州恒晟木业",
+  "slug": "hengsheng",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/hengsheng/经营基线与订单.md",
+    "chars": 1161
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/hengsheng/设备台账.md",
+    "chars": 1240
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/hengsheng/设备联网与采集.md",
+    "chars": 1232
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/hengsheng/维护与停机.md",
+    "chars": 1250
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/hengsheng/生产组织与排产.md",
+    "chars": 1205
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/hengsheng/工单与报工.md",
+    "chars": 1250
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/hengsheng/质量检验与追溯.md",
+    "chars": 1248
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/hengsheng/客诉与不合格品.md",
+    "chars": 1243
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/hengsheng/能耗与计量.md",
+    "chars": 1239
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/hengsheng/信息系统与数据.md",
+    "chars": 1210
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/hengsheng/数字化投入与项目.md",
+    "chars": 1246
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/hengsheng/组织与人员.md",
+    "chars": 1248
+   }
+  ],
+  "reader": "archive.html?company=hengsheng"
+ },
+ "baseline_二级规范级.json": {
+  "company": "嘉兴华翔精密制造有限公司",
+  "label": "嘉兴华翔精密制造",
+  "slug": "huaxiang",
+  "docs": [
+   {
+    "title": "经营基线与订单结构",
+    "tag": "baseline",
+    "file": "data/archives/huaxiang/经营基线与订单.md",
+    "chars": 1184
+   },
+   {
+    "title": "设备台账",
+    "tag": "equipment",
+    "file": "data/archives/huaxiang/设备台账.md",
+    "chars": 1198
+   },
+   {
+    "title": "设备联网与数据采集现状",
+    "tag": "equipment",
+    "file": "data/archives/huaxiang/设备联网与采集.md",
+    "chars": 1146
+   },
+   {
+    "title": "维护保养与停机分析",
+    "tag": "equipment",
+    "file": "data/archives/huaxiang/维护与停机.md",
+    "chars": 1237
+   },
+   {
+    "title": "生产组织与排产方式",
+    "tag": "production",
+    "file": "data/archives/huaxiang/生产组织与排产.md",
+    "chars": 1058
+   },
+   {
+    "title": "工单流转与报工",
+    "tag": "production",
+    "file": "data/archives/huaxiang/工单与报工.md",
+    "chars": 1153
+   },
+   {
+    "title": "质量检验与追溯",
+    "tag": "quality",
+    "file": "data/archives/huaxiang/质量检验与追溯.md",
+    "chars": 1148
+   },
+   {
+    "title": "客户投诉与不合格品处置",
+    "tag": "quality",
+    "file": "data/archives/huaxiang/客诉与不合格品.md",
+    "chars": 1228
+   },
+   {
+    "title": "能耗与计量",
+    "tag": "energy",
+    "file": "data/archives/huaxiang/能耗与计量.md",
+    "chars": 1160
+   },
+   {
+    "title": "信息系统与数据管理",
+    "tag": "system",
+    "file": "data/archives/huaxiang/信息系统与数据.md",
+    "chars": 1246
+   },
+   {
+    "title": "数字化投入与项目",
+    "tag": "budget",
+    "file": "data/archives/huaxiang/数字化投入与项目.md",
+    "chars": 1248
+   },
+   {
+    "title": "组织、人员与培训",
+    "tag": "organization",
+    "file": "data/archives/huaxiang/组织与人员.md",
+    "chars": 1247
+   }
+  ],
+  "reader": "archive.html?company=huaxiang"
+ }
+}

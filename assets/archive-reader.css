@@ -1,0 +1,65 @@
+/* archive-reader.css —— 企业档案阅读器（沿用 policy-reader.css 的纸张与目录样式） */
+
+.archive-body .reader-paper .paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.archive-body .reader-paper .paper-table th,
+.archive-body .reader-paper .paper-table td {
+  border: 1px solid #d8cdbb;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  color: #33291d;
+}
+
+.archive-body .reader-paper .paper-table th {
+  background: #f3ead9;
+  font-weight: 700;
+  color: #3a2f22;
+}
+
+.archive-body .reader-paper .paper-table tbody tr:nth-child(even) td {
+  background: rgba(243, 234, 217, .35);
+}
+
+.archive-body .reader-paper ul,
+.archive-body .reader-paper ol {
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.95;
+  margin: 0 0 14px;
+}
+
+.archive-body .reader-paper li { margin: 3px 0; }
+
+.archive-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%) translateY(12px);
+  background: #071a2b;
+  color: #f4ece1;
+  border: 1px solid rgba(237, 168, 90, .45);
+  padding: 10px 18px;
+  font-size: 13.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 400;
+}
+
+.archive-toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 目录分组计数 */
+.archive-body .reader-tree__year em {
+  float: right; font-style: normal; font-size: 11.5px; color: #7f93a4;
+  letter-spacing: .02em;
+}

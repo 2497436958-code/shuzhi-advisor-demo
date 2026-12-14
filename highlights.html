@@ -1,12 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>工具亮点 · 数改指导智能体</title>
 <meta name="description" content="数改指导智能体的四件事：官方判据逐字转写、16 个业务场景逐项核查、按前置条件排改造顺序、四段式示例报告。">
 <meta name="theme-color" content="#071a2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1916'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23fbfaf7' font-family='serif'%3E数%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261110b">
 <link rel="stylesheet" href="assets/styles.css?v=20261108">
 <link rel="stylesheet" href="assets/redesign.css?v=20261108">
 <link rel="stylesheet" href="assets/motion-hero.css?v=20261108">
@@ -19,6 +20,71 @@
 <link rel="stylesheet" href="assets/hero-editorial.css?v=20261108">
 <link rel="stylesheet" href="assets/highlight-gallery.css?v=20261108">
 <link rel="stylesheet" href="assets/subpage.css?v=20261108">
+<link rel="stylesheet" href="assets/environment.css?v=20261110">
+<script src="assets/environment.js?v=20261110"></script>
+<style>
+/* 滚动章节提示：四字概括随帧切换 */
+.scroll-lede { display: flex; align-items: baseline; gap: 14px; }
+.scroll-lede #scroll-chapter { font-size: 22px; font-weight: 700; color: #eda85a; letter-spacing: .04em; font-family: "Source Han Serif SC", "Site CJK Serif", "Noto Serif CJK SC", serif; }
+.scroll-lede .scroll-hint { font-size: 13px; color: var(--ink-4); letter-spacing: .12em; display: inline-flex; align-items: center; gap: 8px; }
+.scroll-lede .scroll-hint::after {
+  content: "↓";
+  font-size: 15px;
+  line-height: 1;
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+@keyframes hint-bob { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.scroll-lede .scroll-hint::after { content: " ↓"; }
+
+/* 正文两端对齐 */
+.highlight-copy p { text-align: justify; text-justify: inter-ideograph; line-height: 1.85; }
+
+/* 与主页一致的卡片语言 */
+.ai-construction { padding: 88px 48px 96px; max-width: 1440px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,.08); }
+.ai-construction-head { max-width: 720px; }
+.ai-construction-head .highlight-kicker { color: #eda85a; letter-spacing: .16em; font-size: 15px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ai-construction-head .highlight-kicker em {
+  font-family: "Times New Roman", Times, serif;
+  font-style: normal;
+  font-size: 12.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(237, 168, 90, .6);
+}
+.ai-construction-head h2 { margin: 18px 0 20px; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.3; color: var(--ink); }
+.ai-construction-head p:last-child {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.9;
+  text-align: right;
+  white-space: nowrap;
+  max-width: none;
+}
+@media (max-width: 1199px) {
+  .ai-construction-head p:last-child { white-space: normal; text-align: left; }
+}
+.ai-construction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.ai-construction-grid article {
+  padding: 26px 24px 28px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(15,38,57,.9), rgba(10,27,42,.86));
+  border: 1px solid rgba(148,178,199,.18);
+  transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease, background .3s ease;
+}
+.ai-construction-grid article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(237,168,90,.32);
+}
+.ai-construction-grid span { display: block; font-size: 24px; color: #eda85a; font-weight: 500; letter-spacing: .04em; }
+.ai-construction-grid strong { display: block; margin-top: 12px; color: var(--ink); font-size: 17px; font-weight: 500; }
+.ai-construction-grid p { margin: 10px 0 0; color: var(--ink-3); font-size: 14px; line-height: 1.8; text-align: justify; text-justify: inter-ideograph; }
+@media (max-width: 860px) {
+  .ai-construction { padding: 64px 20px 72px; }
+  .ai-construction-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="assets/mobile.css?v=20261115b">
+<link rel="stylesheet" href="assets/blocks.css?v=20261112">
+<link rel="stylesheet" href="assets/header-fix.css?v=20261110logo">
 </head>
 <body class="page-highlights">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -26,16 +92,17 @@
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html" aria-label="数改指导智能体 首页">
-      <span class="brand-mark" aria-hidden="true">数</span>
+      <span class="brand-mark" aria-hidden="true"><img src="assets/logo-mark-small.svg?v=20261110b" alt="" width="46" height="46"></span>
       <span class="brand-text">
         <span class="brand-name">数改指导智能体</span>
-        <span class="brand-sub">工信厅企业〔2024〕56 号</span>
+        <span class="brand-sub">Digital Transformation Advisory Agent</span>
       </span>
     </a>
     <nav class="topnav" aria-label="页面导航">
       <a href="index.html#method">评测方法</a>
       <a href="index.html#scenario-atlas">应用场景</a>
       <a href="highlights.html" class="is-current" aria-current="page">工具亮点</a>
+      <a href="policy.html">政策坐标</a>
       <a href="report.html">示例报告</a>
       <a href="ask.html">智能问答</a>
     </nav>
@@ -49,9 +116,9 @@
       <a class="subpage-back" href="index.html">
         <span aria-hidden="true">←</span> 返回首页
       </a>
-      <h1 class="subpage-title">工具亮点 <small>HIGHLIGHTS</small></h1>
+      <h1 class="subpage-title">工具亮点</h1>
     </div>
-    <p class="subpage-lede">四件事说清这个工具怎么用：判据从哪来、查哪些环节、先做什么、报告长什么样。往下滚，一屏一件事。</p>
+    <p class="subpage-lede scroll-lede"><span id="scroll-chapter">官方判据</span><span class="scroll-hint">往下滚</span></p>
   </section>
 
 <!-- ============================================================ 高亮翻页（Apple 式 sticky 滚动画廊） -->
@@ -62,9 +129,8 @@
         <img src="assets/img/method-aisle.webp" alt="数字化车间的评测场景示意" width="1200" height="675" decoding="async" loading="lazy">
       </figure>
       <div class="highlight-copy">
-        <p class="highlight-kicker">01 / CRITERIA · 官方判据</p>
-        <h3>15 项指标，逐字转写官方评测表。</h3>
-        <p>每道题目、每个选项都来自《中小企业数字化水平评测指标（2024 年版）》附件原文，权重与计分口径不作任何改写。</p>
+        <h3>15 项指标与官方文件测评要求一一对应</h3>
+        <p>15 项采集项在附件（一）（二）里逐条能找到出处：数字化基础 7 项、数字化管理 4 项、数字化成效 4 项；场景等级、权重与门槛都取官方口径，题目与选项沿用原文，不改写、不补造。</p>
         <ul class="highlight-facts">
           <li><strong>15</strong><span>项评测指标</span></li>
           <li><strong>56</strong><span>号文件依据</span></li>
@@ -72,14 +138,13 @@
         </ul>
       </div>
     </div>
-    <div class="highlight-frame" data-title="16 个场景">
+    <div class="highlight-frame" data-title="场景核查">
       <figure class="highlight-visual">
         <img src="assets/img/scenario-cell.webp" alt="覆盖生产制造各环节的业务场景示意" width="1200" height="675" decoding="async" loading="lazy">
       </figure>
       <div class="highlight-copy">
-        <p class="highlight-kicker">02 / SCENARIOS · 业务场景</p>
-        <h3>从设计到决策支持，16 个环节逐项核查。</h3>
-        <p>对照官方等级判定表，逐项查看设计、生产、质量、物流等环节的达标要求，找出尚未达标的具体环节。</p>
+        <h3>16 个业务环节覆盖设计到决策的全流程</h3>
+        <p>对照官方等级判定表，逐项查看设计、生产、质量、物流等环节的达标要求，找出尚未达标的具体环节。每个环节都能展开看官方原文，不用猜标准。</p>
         <ul class="highlight-facts">
           <li><strong>16</strong><span>个业务场景</span></li>
           <li><strong>4</strong><span>级判定标准</span></li>
@@ -87,13 +152,12 @@
         </ul>
       </div>
     </div>
-    <div class="highlight-frame" data-title="改造顺序">
+    <div class="highlight-frame" data-title="改造排序">
       <figure class="highlight-visual">
         <img src="assets/img/scenes/s05.webp" alt="计划排程场景的改造示意" width="1200" height="675" decoding="async" loading="lazy">
       </figure>
       <div class="highlight-copy">
-        <p class="highlight-kicker">03 / PATHWAY · 改造顺序</p>
-        <h3>先做什么、后做什么，按前置条件排好。</h3>
+        <h3>改造顺序按前置条件合理规划</h3>
         <p>改造路径按前置条件排列先后；可能白花钱的动作会单独列入「不建议做」清单，每条结论都能回查政策依据。</p>
         <ul class="highlight-facts">
           <li><strong>排序</strong><span>按前置条件</span></li>
@@ -102,14 +166,13 @@
         </ul>
       </div>
     </div>
-    <div class="highlight-frame" data-title="示例报告">
+    <div class="highlight-frame" data-title="报告样张">
       <figure class="highlight-visual">
         <img src="assets/img/report-workbench.webp" alt="示例报告呈现的工作台示意" width="1200" height="675" decoding="async" loading="lazy">
       </figure>
       <div class="highlight-copy">
-        <p class="highlight-kicker">04 / REPORT · 示例报告</p>
-        <h3>等级、短板、顺序与投入产出，一页看全。</h3>
-        <p>六份合成样本先试一遍：等级结论、未达标场景、改造先后、投入产出区间，全部前端实时计算，可逐项核对。</p>
+        <h3>等级、短板、顺序与投入产出一目了然</h3>
+        <p>六份合成样本先试一遍：等级判定、场景短板、改造排序、投入产出区间，全部前端实时计算，可逐项核对。</p>
         <ul class="highlight-facts">
           <li><strong>6</strong><span>份合成样本</span></li>
           <li><strong>4</strong><span>个报告板块</span></li>
@@ -124,14 +187,14 @@
 
 <section class="ai-construction" aria-labelledby="ai-construction-title">
   <div class="ai-construction-head">
-    <p class="highlight-kicker">05 / AI CONSTRUCTION · 可检查的智能</p>
+    <p class="highlight-kicker"><span>可检查的智能</span><em>Verifiable Intelligence</em></p>
     <h2 id="ai-construction-title">智能从哪里来，报告里直接看得到。</h2>
-    <p>在线报告在有对应结果字段时，会展示三类中间产物：稳健优先级说明排序是否稳定，证据图谱把依据关系串起来，多角色协商把冲突与补证据请求留下来。</p>
+    <p>在线报告在有对应结果字段时，会把稳健优先级、证据图谱与多角色协商这三类中间产物摊开给人看：排序是否稳定、依据怎么连起来、分歧留在哪里，都能逐条回查。</p>
   </div>
   <div class="ai-construction-grid">
-    <article><span>01</span><strong>稳健优先级</strong><p>对不同情景下的排序进行对照，并标出需要复核的变化。</p></article>
-    <article><span>02</span><strong>证据图谱</strong><p>以节点和关系呈现症状、根因、动作、场景与案例之间的连接。</p></article>
-    <article><span>03</span><strong>多角色协商</strong><p>保留证据缺口、角色分歧和最终裁决状态，方便人工接手。</p></article>
+    <article class="reveal" style="--d:0ms"><span>01</span><strong>稳健优先级</strong><p>对基准、乐观、悲观三种情景分别排序，标出前后位次发生变化的动作；变化超过一档时单独提示复核，避免把偶然排在前面的动作当成首选。</p></article>
+    <article class="reveal" style="--d:80ms"><span>02</span><strong>证据图谱</strong><p>把症状、根因、动作、业务场景与案例编号画成节点与关系，每个动作都能沿边回查到依据；缺证据的环节在图上断开，看得出哪里还没接上。</p></article>
+    <article class="reveal" style="--d:160ms"><span>03</span><strong>多角色协商</strong><p>证据不足或排序不稳时保留各方意见：哪一条缺证据、谁提出补证据、最终裁决是暂缓还是照常推进，都写进报告，方便人工接手复核。</p></article>
   </div>
 </section>
 
@@ -140,15 +203,17 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <p><strong>判据基准</strong>：工业和信息化部办公厅《中小企业数字化水平评测指标（2024 年版）》（工信厅企业〔2024〕56 号）附件（一）数字化基础、管理及成效评测表、附件（二）数字化经营应用场景等级判定表。</p>
-    <div class="footer-meta">
-      <span>演示用途</span>
-      <span>示例企业为合成样本</span>
-      <span>浏览器端计算</span>
-    </div>
+    <p><strong>参考文件</strong>：<br>
+    工业和信息化部办公厅《中小企业数字化水平评测指标（2024 年版）》（工信厅企业〔2024〕56 号）<br>
+    附件（一）数字化基础、管理及成效评测表<br>
+    附件（二）数字化经营应用场景等级判定表</p>
   </div>
 </footer>
 
-<script src="assets/highlight-gallery.js?v=20261108"></script>
+<script src="assets/highlight-gallery.js?v=20261110"></script>
+<script src="assets/mobile-nav.js?v=20261114"></script>
+<script src="assets/reveal.js?v=20261110"></script>
+<script src="assets/header.js?v=20261116"></script>
+<script src="assets/me/user-chip.js?v=20261114e"></script>
 </body>
 </html>

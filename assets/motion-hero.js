@@ -2,7 +2,7 @@
 (() => {
   const hero = document.getElementById("top");
   const canvas = document.getElementById("hero-particles");
-  if (!hero || !canvas) return;
+  if (!hero || !canvas || document.documentElement.dataset.effects === 'reduced') return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(pointer: fine)");
   const context = canvas.getContext("2d", { alpha: true });
@@ -34,7 +34,7 @@
 
   function render(time) {
     frame = 0;
-    if (reduced.matches || document.hidden || !intersecting) return;
+    if (reduced.matches || document.documentElement.dataset.effects === 'reduced' || document.hidden || !intersecting) return;
     // Limit visual work to around 30fps on typical screens.
     if (time - lastFrame < 30) {
       schedule();
@@ -60,7 +60,7 @@
     schedule();
   }
   function schedule() {
-    if (!frame && !document.hidden && intersecting && !reduced.matches) {
+    if (!frame && !document.hidden && intersecting && !reduced.matches && document.documentElement.dataset.effects !== 'reduced') {
       frame = requestAnimationFrame(render);
     }
   }
@@ -89,5 +89,9 @@
     if (!reduced.matches) schedule();
   });
   resetSize();
+  window.addEventListener('advisor:environmentchange', () => {
+    if (document.documentElement.dataset.effects === 'reduced' && frame) { cancelAnimationFrame(frame); frame = 0; }
+    else schedule();
+  });
   schedule();
 })();
