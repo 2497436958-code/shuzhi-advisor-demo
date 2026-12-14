@@ -96,7 +96,7 @@
     "assets/subpage.css": "944571f2ef4b7896b3e4a7a6dc0ed7bf75bdcf38edb33fb833cad0074ce4eb13",
     "assets/typography.css": "5a996fa211a48a6e04163270e259e2fb163dff5852f296b25bd5e4c93c2a3b2f",
     "assets/vendor/three.min.js": "8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271",
-    "build-single.mjs": "2f4be3fa3ed8f5de3757a4dd198c0df7d29d877d012191df751ccae789e67425",
+    "build-single.mjs": "31b51f8f53dc0beb0926e512a2e3027a05af92af4954ff702d446e091da13a18",
     "data/agent/cases.json": "41aa4ab77221c271c882d5eb559e527648e4659c859255679fe56e82728a17b8",
     "data/agent/curated.json": "66a2d0e44b3e1aaccb1a6bc40494df5bf9e8781783aac354bcd7ba45e5d8f59e",
     "data/agent/papers.json": "46ac0c51fa0d4f1f48a3901282657705b63e68ee7b8e696422676bb4e5b14e35",
@@ -294,6 +294,6 @@
     "test-ai-visibility.mjs": "1d62dcde2abf43a4fe69259d7595ad05bd80b5b95e2ef29f13d33792208aa5d3",
     "test-environment.mjs": "002039038aad2a8ebfd9b4767e1d76b3f934ce87ba87b72ffe8f1c74ff22055c",
     "test-regression.mjs": "eb593dd64655665c748ce9b8407042a7eb7aa9089692784a334bed6e1702d873",
-    "单文件版/数改指导智能体-演示.html": "bb50f0678ede1dfd6ba93355913525ebf63e953fd560b1a4cb9e82dce8f152df"
+    "单文件版/数改指导智能体-演示.html": "51ea3378da3f5ee883fcc13e7b34fc44cc1aa99e56e614cb3d56fe182993c1af"
   }
 }

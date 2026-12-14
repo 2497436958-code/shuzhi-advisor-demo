@@ -1,10 +1,10 @@
-// 把 static_site/ 打包成一个可双击打开的单文件 HTML（离线兜底用）。
+// 把 static_site/report.html 打包成一个可双击打开的单文件 HTML（离线兜底用）。
 // 用法：node static_site/build-single.mjs
 // 产物：static_site/单文件版/数改指导智能体-演示.html
 //
-// 做法：按 index.html 里真实的加载顺序，把 9 个 CSS、6 个 JS 全部内联，
-// 图片与字体转 base64，数据用 window.__DATASETS 注入。
-// 动态拼路径的图片（16 场景、首屏车间图）走 window.__ASSETS 查表。
+// 做法：按 report.html 真实的加载顺序，把全部 CSS、JS、SVG 图标与 WOFF2 字体
+// 全部内联为单文件，6 家示例企业与判据数据用 window.__DATASETS 注入，
+// 顶栏导航转为页内五节锚点跳转，避免 file:// 下点子页死链。
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -13,7 +13,16 @@ const SITE = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(SITE, p), 'utf8');
 const buf = (p) => readFileSync(join(SITE, p));
 const posixDir = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
-const posixJoin = (dir, rel) => (dir ? `${dir}/${rel}` : rel).replace(/\/\.\//g, '/');
+const posixJoin = (dir, rel) => {
+  const parts = (dir ? `${dir}/${rel}` : rel).split('/');
+  const stack = [];
+  for (const part of parts) {
+    if (!part || part === '.') continue;
+    if (part === '..') stack.pop();
+    else stack.push(part);
+  }
+  return stack.join('/');
+};
 
 const MIME = {
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -21,11 +30,12 @@ const MIME = {
 };
 
 function dataURI(path) {
-  const dot = path.lastIndexOf('.');
+  const clean = path.split('?')[0].split('#')[0];
+  const dot = clean.lastIndexOf('.');
   if (dot < 0) return null;
-  const mime = MIME[path.slice(dot).toLowerCase()];
+  const mime = MIME[clean.slice(dot).toLowerCase()];
   if (!mime) return null;
-  return `data:${mime};base64,${buf(path).toString('base64')}`;
+  return `data:${mime};base64,${buf(clean).toString('base64')}`;
 }
 
 /* ------------------------------------------------------------ 1. 数据 */
@@ -40,22 +50,35 @@ for (const f of readdirSync(join(SITE, 'data', 'samples'))) {
   datasets[`data/samples/${encodeURIComponent(f)}`] = body;
 }
 
-/* ------------------------------------------------------------ 2. 资源清单（按 index.html 顺序） */
-let html = read('index.html').replace(/\r\n/g, '\n');
-// 资源带 ?v=... 缓存版本号时，先归一化，后续标签匹配与内联都按无参路径处理
+/* ------------------------------------------------------------ 2. 模板（report.html） */
+let html = read('report.html').replace(/\r\n/g, '\n');
+// 资源带 ?v=... 缓存版本号时先归一化，后续标签匹配与内联按无参路径处理
 html = html.replace(/((?:href|src)="assets\/[^"?]+)\?v=[^"]*"/g, '$1"');
-// 单文件离线版不携带子页，避免生成无法打开的相对链接。
-html = html
-  .replace(/href="highlights\.html"/g, 'href="#advisor"')
-  .replace(/href="policy\.html"/g, 'href="#advisor"')
-  .replace(/href="report\.html(?:\?[^"]*)?"/g, 'href="#advisor"')
-  .replace(/href="mobile\.html"/g, 'href="#advisor"')
-  .replace(/href="ask\.html"/g, 'href="#advisor"');
+
+// 单文件离线版不包含其他子页，把顶栏导航改成报告五节页内直达，去掉死链
+html = html.replace(
+  /<a class="brand" href="index\.html"/g,
+  '<a class="brand" href="#report-paper"'
+);
+html = html.replace(
+  /<a class="report-back" href="index\.html"><span aria-hidden="true">←<\/span> 返回首页<\/a>/g,
+  '<span class="report-back" aria-label="离线单文件版">离线单文件版 · 内置 6 家企业报告</span>'
+);
+html = html.replace(
+  /<nav class="topnav" aria-label="页面导航">[\s\S]*?<\/nav>/,
+  `<nav class="topnav" aria-label="报告章节导航">
+      <a href="#sec-diagnosis">一 · 诊断</a>
+      <a href="#sec-pathway">二 · 改造路径</a>
+      <a href="#sec-ranking">三 · 投入产出</a>
+      <a href="#sec-policy">四 · 政策依据</a>
+      <a href="#sec-project-plan" class="is-current" aria-current="page">五 · 执行清单</a>
+    </nav>`
+);
 
 const cssHrefs = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
 const jsSrcs = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
 if (!cssHrefs.length || !jsSrcs.includes('assets/engine.js') || !jsSrcs.includes('assets/app.js')) {
-  console.error('index.html 的资源标签对不上（期望 <link rel="stylesheet"> 与 engine.js / app.js 的 script 标签）');
+  console.error('report.html 的资源标签对不上（期望 <link rel="stylesheet"> 与 engine.js / app.js 的 script 标签）');
   process.exit(1);
 }
 
@@ -63,7 +86,7 @@ if (!cssHrefs.length || !jsSrcs.includes('assets/engine.js') || !jsSrcs.includes
 let cssBundle = '';
 for (const href of cssHrefs) {
   let css = read(href).replace(/\r\n/g, '\n');
-  css = css.replace(/url\((["']?)([^"')]+)\1\)/g, (whole, quote, ref) => {
+  css = css.replace(/url\((["']?)([^"')]+)\1\)/g, (whole, _quote, ref) => {
     if (/^(data:|https?:|#)/.test(ref)) return whole;
     let uri = null;
     try { uri = dataURI(posixJoin(posixDir(href), ref)); } catch { return whole; }
@@ -72,7 +95,7 @@ for (const href of cssHrefs) {
   cssBundle += `\n/* ===== ${href} ===== */\n${css}\n`;
 }
 
-/* ------------------------------------------------------------ 4. 图片表（JS 动态拼路径时查表） */
+/* ------------------------------------------------------------ 4. 图片表（供单文件模式识别） */
 const assetMap = {};
 const addAsset = (p) => {
   if (p in assetMap) return;
@@ -81,14 +104,7 @@ const addAsset = (p) => {
     if (uri) assetMap[p] = uri;
   } catch { /* 缺图时保留原路径 */ }
 };
-for (const f of readdirSync(join(SITE, 'assets', 'img', 'scenes'))) addAsset(`assets/img/scenes/${f}`);
-[
-  'assets/img/hero-golden.jpg',
-  'assets/img/method-aisle.webp',
-  'assets/img/report-workbench.webp',
-  'assets/img/scenario-cell.webp',
-  'assets/logo-mark-small.svg',
-].forEach(addAsset);
+['assets/logo-mark-small.svg', 'assets/favicon.svg'].forEach(addAsset);
 
 /* ------------------------------------------------------------ 5. JS 内联 */
 function patch(name, from, to, code) {
@@ -102,7 +118,7 @@ function patch(name, from, to, code) {
 function loadScript(src) {
   let code = read(src).replace(/\r\n/g, '\n');
   if (src === 'assets/app.js') {
-    // 优先读内联数据，避开 file:// 下的 fetch 限制
+    // 优先读内联数据，避开 file:// 下的 fetch 同源限制
     code = patch('assets/app.js', `  async function fetchJSON(url) {
     const response = await fetch(url, { headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error(\`\${url} → HTTP \${response.status}\`);
@@ -116,25 +132,6 @@ function loadScript(src) {
     return response.json();
   }`, code);
   }
-  if (src === 'assets/scenario-atlas.js') {
-    code = patch('assets/scenario-atlas.js',
-      'const imagePath = (id) => `assets/img/scenes/${id.toLowerCase()}.webp`;',
-      'const imagePath = (id) => { const key = `assets/img/scenes/${id.toLowerCase()}.webp`; return (window.__ASSETS && window.__ASSETS[key]) || key; };',
-      code);
-    // 单文件版没有 data/ 目录，判据直接读内联表
-    code = patch('assets/scenario-atlas.js', `      const res = await fetch("data/criteria.json");
-      if (!res.ok) throw new Error("criteria");
-      const data = await res.json();`, `      const inline = window.__DATASETS && window.__DATASETS["data/criteria.json"];
-      const res = inline ? { ok: true, json: async () => JSON.parse(JSON.stringify(inline)) } : await fetch("data/criteria.json");
-      if (!res.ok) throw new Error("criteria");
-      const data = await res.json();`, code);
-  }
-  if (src === 'assets/cinematic-scene.js') {
-    code = patch('assets/cinematic-scene.js',
-      'image.src = "assets/img/hero-golden.jpg";',
-      'image.src = (window.__ASSETS && window.__ASSETS["assets/img/hero-golden.jpg"]) || "assets/img/hero-golden.jpg";',
-      code);
-  }
   return code;
 }
 
@@ -145,36 +142,37 @@ for (const href of cssHrefs.slice(1)) {
   html = html.split(`<link rel="stylesheet" href="${href}">`).join('');
 }
 
-// 标签里写死的图片直接换 data URI（含 logo 等 assets/ 下的 svg，不只是 img 子目录）
+// 标签里写死的图片直接换 data URI（含 logo 等 assets/ 下的 svg）
 html = html.replace(/(data-image|src)="(assets\/[^"]+)"/g, (whole, attr, ref) => {
   let uri = null;
   try { uri = dataURI(ref); } catch { return whole; }
   return uri ? `${attr}="${uri}"` : whole;
 });
 
-// favicon 走 <link rel="icon">，不是 img；不内联会留下指向 assets/ 的死链
+// favicon 走 <link rel="icon">，不内联会留下指向 assets/ 的死链
 html = html.replace(/<link rel="icon"([^>]*?)href="(assets\/[^"]+)"/g, (whole, attrs, ref) => {
   let uri = null;
   try { uri = dataURI(ref); } catch { return whole; }
   return uri ? `<link rel="icon"${attrs}href="${uri}"` : whole;
 });
 
-// 脚本逐个就地替换，顺序不变；第一段前面注入数据表与图片表
-let injected = false;
+// 脚本逐个就地替换，顺序不变；在 engine.js 之前注入数据表与资产表
 for (const src of jsSrcs) {
   const tag = `<script src="${src}"></script>`;
   if (src.startsWith('http://') || src.startsWith('https://')) {
     html = html.split(tag).join('');
     continue;
   }
-  const head = injected
-    ? ''
-    : `<script>window.__ASSETS = ${JSON.stringify(assetMap)};</script>\n<script>window.__DATASETS = ${JSON.stringify(datasets)};</script>\n<script>\n${read('assets/vendor/three.min.js')}\n</script>\n`;
-  html = html.split(tag).join(`${head}<script>\n${loadScript(src)}\n</script>`);
-  injected = true;
+  const head = src === 'assets/engine.js'
+    ? `<script>window.__ASSETS = ${JSON.stringify(assetMap)};</script>\n<script>window.__DATASETS = ${JSON.stringify(datasets)};</script>\n`
+    : '';
+  // 防止内联脚本中意外出现 </script> 闭合标签
+  const safeCode = loadScript(src).replace(/<\/script>/gi, '<\\/script>');
+  html = html.split(tag).join(`${head}<script>\n${safeCode}\n</script>`);
 }
-if (html.includes('<script src="assets/')) {
-  console.error('仍有脚本没内联，检查 index.html 的 script 标签是否被改写');
+
+if (html.includes('<script src="assets/') || html.includes('href="assets/')) {
+  console.error('仍有未内联的本地资源链接，请检查 report.html 的标签写法');
   process.exit(1);
 }
 
